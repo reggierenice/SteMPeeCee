@@ -302,7 +302,7 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 28 Dec 2026, 23:20</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 28 Dec 2026, 23:26</p></dialog>
 <dialog id="adlg"><p id="atxt"></p><div class="row"><button value="save" class="pri">Save</button><button value="drop">Don't save</button><button value="">Cancel</button></div></dialog>
 <dialog id="fdlg" aria-labelledby="ftxt"><p id="ftxt"></p><div class="row"><button id="fsave" class="pri">Save file</button><button id="fno">Close</button></div></dialog>
 </main>
@@ -1369,7 +1369,10 @@ Object.assign(FX,{
 delete FX.scratch;
 FX.space.p={a:55,h:260};FX.space.c=[...FX.space.c,['h','Keep the bottom dry below',[60,900,10],'Hz']];FX.echo.p={r:.75,f:55,a:80};FX.echo.c=[...FX.echo.c,['a','Amount',[20,100],'%']];
 const pn=i=>'AB'[i>>4]+(i%16+1);let fxBank=0;
-const fixPads=()=>{const d=fresh().live.pads;S.live.pads=d.map((x,i)=>{const p=S.live.pads[i]||x;return p.fx==='scratch'?{...p,fx:'flip',p:{}}:p})};
+const OLD_P={stutter:{w:0},roll:{u:1},flip:{r:.5,w:0},reverse:{r:1,w:0},tape:{len:2},rewind:{len:4}};
+Object.assign(FX.stutter.p,{w:1});Object.assign(FX.roll.p,{u:.5});Object.assign(FX.flip.p,{r:.25,w:2});FX.reverse.p={...FX.reverse.p,r:2,w:1};FX.tape.p={...FX.tape.p,len:1};Object.assign(FX.rewind.p,{len:1});
+const fixPads=()=>{const d=fresh().live.pads;S.live.pads=d.map((x,i)=>{const p=S.live.pads[i]||x;return p.fx==='scratch'?{...p,fx:'flip',p:{}}:p});
+  if(!S.live.dv&&S.live.ev.length)S.live.pads=S.live.pads.map(p=>OLD_P[p.fx]?{...p,p:{...OLD_P[p.fx],...p.p}}:p);S.live.dv=1};
 const endAt=(L,b)=>{if(S.loop){run.last=null;return Infinity}run.last??=Math.max(0,Math.floor(b/L));return(run.last+1)*L}; // hvornår stopper det, når loop er slået fra
 function loopBtns(){for(const i of['loopb','lvloop'])$(i).setAttribute('aria-pressed',!!S.loop)}
 const flipLoop=()=>{S.loop=!S.loop;if(G)G.setLoop(S.loop);loopBtns();save();say(S.loop?'Loop is on. The song starts over by itself.':'Loop is off. The song stops at the end.')};

@@ -319,7 +319,7 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 03:20</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 03:30</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="adlg"><p id="atxt"></p><div class="row"><button value="save" class="pri">Save</button><button value="drop">Don't save</button><button value="">Cancel</button></div></dialog>
@@ -409,14 +409,29 @@ function cleanNames(ns){
   return ns.map(n=>n.replace(/_/g,' ').trim()||'Stem');
 }
 const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('zip'));document.head.append(s)});
-let why='';
+let why='',failed='';
+async function zipList(f){ // kun indholdsfortegnelsen; hver fil hentes først, når den skal bruges. null = lad JSZip prøve
+  try{const tn=Math.min(f.size,65557),t=new DataView(await f.slice(f.size-tn).arrayBuffer());let e=tn-22;while(e>=0&&t.getUint32(e,true)!==0x06054b50)e--;if(e<0)return null;
+    const n=t.getUint16(e+10,true),cs=t.getUint32(e+12,true),co=t.getUint32(e+16,true);if(n===65535||co===0xffffffff||co+cs>f.size)return null;
+    const c=new DataView(await f.slice(co,co+cs).arrayBuffer()),out=[];let p=0;
+    for(let i=0;i<n;i++){if(c.getUint32(p,true)!==0x02014b50)return null;
+      const fl=c.getUint16(p+8,true),m=c.getUint16(p+10,true),z=c.getUint32(p+20,true),nl=c.getUint16(p+28,true),xl=c.getUint16(p+30,true),cl=c.getUint16(p+32,true),o=c.getUint32(p+42,true),name=new TextDecoder().decode(new Uint8Array(c.buffer,p+46,nl));p+=46+nl+xl+cl;
+      if(name.endsWith('/'))continue;if(fl&1||m!==0&&(m!==8||!window.DecompressionStream)||z===0xffffffff||o===0xffffffff)return null;
+      out.push({name,get:async()=>{const h=new DataView(await f.slice(o,o+30).arrayBuffer());if(h.getUint32(0,true)!==0x04034b50)throw Error('zip');const a=o+30+h.getUint16(26,true)+h.getUint16(28,true),b=f.slice(a,a+z);
+        return m?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer():b.arrayBuffer()}})}
+    return out}catch(e){return null}
+}
 async function take(files,old){why='';
+  if(!busy&&files.length&&ctx.state==='closed'&&!rebuild(false)){engine();stems.forEach(s=>Object.assign(s,strip3()));applyEq()} // filvælgeren kan have sendt os i baggrunden
+  failed='';
   if(busy||!files.length)return;busy=true;$('load').disabled=true;stopAll();const hint=files.map(f=>f.name.match(/(\d{2,3}(?:[.,]\d+)?)[\s_-]*bpm/i)).find(Boolean);
   try{
     let list=[];
     for(const f of files){
       if(/\.zip$/i.test(f.name)){
         say('Unpacking the zip …');
+        const own=await zipList(f);
+        if(own){for(const e of own)if(!e.name.startsWith('__MACOSX')&&!/(^|\/)\._/.test(e.name)&&/\.(wav|mp3|flac|ogg|m4a)$/i.test(e.name))list.push(e);continue}
         if(!window.JSZip)await lib('jszip.min.js');
         const z=await JSZip.loadAsync(f);
         z.forEach((p,e)=>{if(!e.dir&&!p.startsWith('__MACOSX')&&/\.(wav|mp3|flac|ogg|m4a)$/i.test(p))list.push({name:p,get:()=>e.async('arraybuffer')})});
@@ -424,13 +439,14 @@ async function take(files,old){why='';
     }
     if(!list.length){say('No audio files found. Choose WAV, MP3 or the zip from Suno.',1);return}
     list.sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));
+    if(!old){stems.forEach(s=>s.out.disconnect());stems=[];slices=[];PRE=null;preKey='';envs={};peaks=null;AN={dr:null,bs:null};anJob++} // giv den gamle sangs hukommelse fri først
     const got=[],bad=[],empty=[];
     for(let i=0;i<list.length;i++){
       say(`Reading stem ${i+1} of ${list.length} …`);await tick();
       try{const b=await decode(await list[i].get());
         silent(b)?empty.push(list[i].name):got.push({name:list[i].name,buf:shrink(b)})}catch(e){bad.push(list[i].name);why=e?.name||e?.message||''}
     }
-    if(!got.length){say('These files could not be read as audio. Try the WAV version from Suno.',1);return}
+    if(!got.length){why||='no audio';throw Error('none')}
     const nm=cleanNames(got.map(g=>g.name));got.forEach((g,i)=>g.name=nm[i]);if(old)got.splice(0,got.length,...got.filter(g=>!old.drop.includes(g.name)));
     const hb=hint?parseFloat(hint[1].replace(',','.')):0;tempoHint=hb>=50&&hb<=220?hb:0;await setSong(got);
     let t=`${got.length} stems ready. Found ${fmt(S.bpm)} BPM.`;
@@ -438,7 +454,10 @@ async function take(files,old){why='';
     if(bad.length)t+=` Could not read: ${bad.map(b=>b.split('/').pop()).join(', ')}.`;
     say(t+' Check it with "Click" and "Play original".',bad.length>0);
     if(old){kept=old;say('Your last song is ready.')}else keep(files);
-  }catch(e){why=e?.name||e?.message||'';say(e.message==='zip'?'The zip could not be unpacked here. Unpack it first, then choose the audio files.':'Something went wrong while loading. Try again with fewer stems.',1)}
+  }catch(e){
+    const m=e?.message==='zip'?'The zip could not be unpacked here. Unpack it first, then choose the audio files.':e?.message==='none'?'These files could not be read as audio. Try the WAV version from Suno.':`The song could not be loaded (${e?.name||'error'}${e?.message?': '+String(e.message).slice(0,80):''}). If it is a very long song, close other apps and try again.`;
+    if(e?.message!=='none')why=e?.name||e?.message||'';busy=false;
+    failed=m;say(m,1)}
   finally{busy=false;$('load').disabled=false;$('file').value=''}
 }
 async function setSong(list){
@@ -2028,7 +2047,7 @@ async function fileProj(id){ // hele projektet i én fil, så det kan flyttes ti
 }
 async function bring(files){ // nye stems eller en projektfil
   if(!files.length||busy)return;
-  if(files.length===1&&/\.zip$/i.test(files[0].name)){let z=null;try{if(!window.JSZip)await zipper();z=await JSZip.loadAsync(files[0])}catch(e){}
+  if(files.length===1&&/\.zip$/i.test(files[0].name)){let z=null;const zl=await zipList(files[0]);if(!zl||zl.some(e=>e.name==='stempeecee.json'))try{if(!window.JSZip)await zipper();z=await JSZip.loadAsync(files[0])}catch(e){}
     if(z?.file('stempeecee.json')){if(!await guard())return;
       try{const m=JSON.parse(await z.file('stempeecee.json').async('string')),B=async(k,n)=>({name:n,blob:await z.file(k).async('blob')}),fs=[];for(let i=0;i<m.files.length;i++)fs.push(await B('audio/'+i,m.files[i]));
         const kt=[];for(let i=0;i<4;i++)kt.push(m.kit[i]?await B('kit/'+i,m.kit[i]):null);const sm={};for(const[k,n]of Object.entries(m.smp||{}))sm[k]=await B('smp/'+k,n);const bs=m.bass?await B('bass',m.bass):null,id='p'+Date.now().toString(36),aud=fs.length?audKey(fs):null,names=(await allProj()).map(p=>p.name);let name=String(m.name||'Project').slice(0,40);if(names.includes(name))name=name.slice(0,36)+' 2';
@@ -2037,7 +2056,9 @@ async function bring(files){ // nye stems eller en projektfil
       $('file').value='';return}}
   if(wantId){const id=wantId;wantId=null;$('file').value='';await openProj(id,true,files);return}
   if(!await guard()){$('file').value='';return}
-  PRE=null;preKey='';const was=PJ,ws=savedJ;PJ=null;const n=stems;await take(files);if(stems===n){PJ=was;savedJ=ws}badge();
+  PRE=null;preKey='';const was=PJ,ws=savedJ;PJ=null;const n=stems;failed='';await take(files);
+  if(failed&&!stems.length){const m=failed,back=kept;PJ=was;if(back?.files?.length)await take(back.files.map(f=>new File([f.blob],f.name)),back);if(!stems.length){busy=true;await demo().catch(()=>{});busy=false}savedJ=ws;say(m,1)} // tilbage til den sang, der var åben
+  else if(stems===n){PJ=was;savedJ=ws}badge();
 }
 /* chop et stem til egne pads: enkelte lyde eller det hele */
 const SD=$('sdlg'),shortN=n=>/^key/i.test(n)?'Keys':n.length>7?n.slice(0,6).trim():n;let SC={st:0,want:'some',by:'hits',len:1,a:1,b:1},scTok=0,HC={};
@@ -2212,7 +2233,7 @@ function fxUndo(){
 function undoBtn(){$('lvundo').disabled=!fxCan()}
 $('lvundo').onclick=fxUndo;
 
-async function keep(files){try{const me=kept={files:files.map(f=>({name:f.name,blob:f})),drop:[]};for(const x of me.files)x.blob=new File([await x.blob.arrayBuffer()],x.name);if(kept!==me)return;badge();await putLast();tidyAud().catch(()=>{})}catch(e){say($('msg').textContent+' This browser could not store the stems, so load them again next time.')}}
+async function keep(files){try{const me=kept={files:files.map(f=>({name:f.name,blob:f})),drop:[]};for(const x of me.files){const b=x.blob,q=[];for(let i=0;i<b.size;i+=8388608)q.push(new Blob([await b.slice(i,i+8388608).arrayBuffer()]));x.blob=new File(q,x.name)}if(kept!==me)return;badge();await putLast();tidyAud().catch(()=>{})}catch(e){say($('msg').textContent+' This browser could not store the stems, so load them again next time.')}}
 const ro=new ResizeObserver(()=>draw());const re3=new ResizeObserver(()=>strip());const re4=new ResizeObserver(()=>gfx());re4.observe($('gfx'));document.fonts?.ready.then(()=>gfx());re3.observe($('lvstrip'));ro.observe($('wave'));
 let edcw=0;const re2=new ResizeObserver(()=>{const w=$('ed').clientWidth;if(w&&w!==edcw){edcw=w;seqDraw()}});re2.observe($('ed'));
 

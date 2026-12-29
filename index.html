@@ -320,7 +320,7 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 04:35</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 04:42</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="xdlg" aria-labelledby="xdt"><div class="dh"><h2 id="xdt">Add an effect</h2><button id="xclose">Close</button></div><p class="hint" style="margin:0 0 12px">Works on all your stems together. The app always runs the effects in the best order: repairs first, limiter last.</p><div id="xlist"></div></dialog>
@@ -2362,10 +2362,17 @@ $('pads').addEventListener('click',e=>{const b=e.target.closest('.pad.mt');if(b)
 /* ---------- lydbibliotek til Drummer ---------- */
 let LIB=[];const AUD=/\.(wav|wave|mp3|aiff?|flac|ogg|m4a)$/i; // LIB er kun navne; selve lydene ligger i browserens lager
 const noteOf=n=>{const m=n.replace(AUD,'').match(/(?:^|[ _\-(])([A-Ga-g])(#|s|b)?(\d)?(?:m|min|maj)?(?=[ _\-)]|$)/);return m&&(m[1]<'a'||m[3])?24+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1].toLowerCase()]+(m[2]?m[2]==='b'?-1:1:0)+(m[3]?Math.max(-1,Math.min(2,m[3]-1))*12:0):0}; // C1 = 24
-const kindOf=path=>{const t=x=>{x=x.toLowerCase().replace(/[_.\-]+/g,' ');
+const KW=[['open',/open ?(hi ?)?hats?|hats? ?open|\bopen\b/],['hat',/hi ?hat|closed ?(hi ?)?hats?|hats? ?closed|\bhats?\b|\bclosed\b/],['kick',/kicks?|\bkik|bass ?drum/],['snare',/snares?|claps?\b|\brims?\b|rimshot|side ?stick/],['tom',/\btoms?\b/],['ride',/\brides?\b|crash|cymbals?|\bsplash\b/],['perc',/\bpercs?\b|percussion|shakers?|tambourines?|conga|bongo|cowbell|clave|triangle|wood ?block/],['bass',/\b(sub ?)?bass(es)?\b(?! ?drum)|\bsubs?\b|\bbas\b/]],
+  KA=[['open',/\bohh?\d*\b/],['hat',/\bhh\d*\b|\bchh?\d*\b/],['snare',/\bsnr\d*\b|\bsd\d*\b/],['kick',/\bbd\d*\b|\bkd\d*\b/],['bass',/\b808s?\b/]]; // hele ord slår altid forkortelser
+const kindOf=path=>{const l=path.split('/').map(x=>x.replace(AUD,'').toLowerCase().replace(/[_.\-]+/g,' ')).reverse();
+  for(const T of[KW,KA])for(const x of l){let b='',at=1e9;for(const[k,r]of T){const m=r.exec(x);if(m&&m.index<at){at=m.index;b=k}}if(b==='hat'&&T===KW&&KW[0][1].test(x)&&/hats?/.test(x))b='open';if(b)return b}
+  return'other'};
+const kindV1=path=>{const t=x=>{x=x.toLowerCase().replace(/[_.\-]+/g,' ');
     if(/open ?(hi ?)?hats?|hats? ?open|\boh\b|\bohh\b|\bopen\b/.test(x))return'open';if(/hi ?hat|\bhats?\b|\bhh\d*\b|\bchh?\d*\b|closed/.test(x))return'hat';
     if(/snares?|\bsnr\d*\b|\bsd\d*\b|claps?|\brims?|sidestick/.test(x))return'snare';if(/kicks?|\bkik|\bbd\d*\b|\bkd\d*\b|bass ?drum/.test(x))return'kick';if(/\b(sub ?)?bass(es)?\b|\b808s?\b|\bsubs?\b|\bbas\b/.test(x))return'bass';return''};
   const p=path.split('/');for(let i=p.length-1;i>=0;i--){const k=t(p[i].replace(AUD,''));if(k)return k}return'other'};
+// lyde, der blev lagt ind med den gamle sortering, flyttes; det, du selv har flyttet, bliver liggende
+const libFix=()=>{let n=0;for(const x of LIB){if(x.v===2)continue;if(!x.man&&x.kind===kindV1(x.name)){const k=kindOf(x.name);if(k!=='other'&&k!==x.kind){x.kind=k;n++}}x.v=2}if(n)libIdx().catch(()=>{});return n};
 const libIdx=()=>idb('readwrite',s=>s.put(LIB,'libidx'));
 async function addSounds(files){
   let l=[];const tk=trk; // lagt til fra bassen: så er det baslyde, uanset hvad filerne hedder
@@ -2375,11 +2382,11 @@ async function addSounds(files){
   l.sort((a,b)=>a.p.localeCompare(b.p,'en',{numeric:true}));const got=[];let old=0;
   try{for(let i=0;i<l.length;i++){if(i%10===0){say(`Adding sound ${i+1} of ${l.length} …`);await tick()}
     const name=l[i].p.split('/').pop(),b=await l[i].get(),had=LIB.find(x=>x.name===name&&x.size===b.size);if(had){old++;if(tk==='bs')had.kind='bass';got.push(had);continue}
-    const x={id:Date.now().toString(36)+i.toString(36),name,size:b.size,kind:tk==='bs'?'bass':kindOf(l[i].p)};await idbPut({name,blob:new File([b],name)},'lib:'+x.id);LIB.push(x);got.push(x)}}
+    const x={id:Date.now().toString(36)+i.toString(36),name,size:b.size,kind:tk==='bs'?'bass':kindOf(l[i].p),v:2};await idbPut({name,blob:new File([b],name)},'lib:'+x.id);LIB.push(x);got.push(x)}}
   catch(e){await libIdx().catch(()=>{});panel();say(/quota/i.test(e?.name||'')?`There was only room for ${got.length} of ${l.length} sounds.`:'The sounds could not be stored in this browser.',1);return}
   await libIdx();
   if(got.length===1)return tk==='bs'?useBass(got[0].id):useLib(got[0].id,dy,true);
-  panel();const n=k=>got.filter(x=>x.kind===k).length,w=[['kick','kicks'],['snare','snares'],['hat','hi-hats'],['open','open hats'],['bass','bass sounds'],['other','other']].filter(([k])=>n(k)).map(([k,t])=>n(k)+' '+t).join(', ');
+  panel();const n=k=>got.filter(x=>x.kind===k).length,w=[['kick','kicks'],['snare','snares'],['hat','hi-hats'],['open','open hats'],['tom','toms'],['perc','percussion'],['ride','cymbals'],['bass','bass sounds'],['other','other']].filter(([k])=>n(k)).map(([k,t])=>n(k)+' '+t).join(', ');
   say(`Added ${got.length-old} sounds: ${w}. ${tk==='bs'?'Pick one in the list.':'Pick them under each drum.'}`);
 }
 async function useLib(id,y,first){
@@ -2389,7 +2396,7 @@ async function useLib(id,y,first){
 }
 const libFor=y=>{const k=TY[y],near={kick:[],snare:[],hat:['open'],open:['hat']}[k],s=[...LIB].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));return[[k,s.filter(x=>x.kind===k)],['rest',s.filter(x=>x.kind!==k).sort((a,b)=>near.includes(b.kind)-near.includes(a.kind)||(a.kind==='bass')-(b.kind==='bass'))]]};
 const kitId=y=>{const k=kit[y];return k.name?LIB.find(x=>k.lid?x.id===k.lid:x.name===k.name)?.id||'own':''};
-const KCAT=[['kick','Kicks'],['snare','Snares'],['hat','Hi-hats'],['open','Open hats'],['bass','Bass'],['other','Other']];let libC={y:-1,k:'kick'};
+const KCAT=[['kick','Kicks'],['snare','Snares'],['hat','Hi-hats'],['open','Open hats'],['tom','Toms'],['perc','Percussion'],['ride','Cymbals'],['bass','Bass'],['other','Other']];let libC={y:-1,k:'kick'};
 const libIn=k=>LIB.filter(x=>x.kind===k).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));
 function libPick(){
   const y=dy,k=kit[y],c=kitId(y),[a,b]=libFor(y),op=x=>`<option value="${x.id}" ${x.id===c?'selected':''}>${esc(x.name.replace(AUD,''))}</option>`;
@@ -2415,7 +2422,7 @@ async function useBass(id){
 }
 async function pickBass(v){if(v&&v!=='own')return useBass(v);bassTok++;edit(()=>{S.bs.snd=v==='own'?'wav':'sub'});say(v==='own'?`Bass now uses ${bassWav.name}.`:'Bass uses the built-in sub bass.');bassHear()}
 async function pickKit(v){if(v==='own')return;if(v)return useLib(v,dy);kitTok++;await setKit(dy);await flips();saveKit();PL=null;if(run?.kind==='live')relive();panel();say(`${KN[dy]} uses the built-in sound.`);if(!run)keepAuto(drumHit(ctx,master,{y:dy,vel:.95},ctx.currentTime+.01))}
-$('tpanel').addEventListener('change',e=>{if(e.target.id==='kitsel')pickKit(e.target.value);if(e.target.id==='kitkind'){const x=LIB.find(x=>x.id===kitId(dy)),k=e.target.value;if(x){x.kind=k;libC={y:dy,k};libIdx().catch(()=>{});panel();say(`${x.name} is now filed under ${KCAT.find(q=>q[0]===k)[1].toLowerCase()}.`)}}if(e.target.id==='basssel')pickBass(e.target.value)});
+$('tpanel').addEventListener('change',e=>{if(e.target.id==='kitsel')pickKit(e.target.value);if(e.target.id==='kitkind'){const x=LIB.find(x=>x.id===kitId(dy)),k=e.target.value;if(x){x.kind=k;x.man=1;libC={y:dy,k};libIdx().catch(()=>{});panel();say(`${x.name} is now filed under ${KCAT.find(q=>q[0]===k)[1].toLowerCase()}.`)}}if(e.target.id==='basssel')pickBass(e.target.value)});
 $('tpanel').addEventListener('click',e=>{const d=e.target.dataset;
   if(d.step&&trk==='dr'){const l=['',...(libC.y===dy?libIn(libC.k):libFor(dy)[0][1]).map(x=>x.id)],v=stepTo('k'+dy+libC.k,l,kitId(dy),+d.step);pickKit(v)}
   if(d.lc){libC={y:dy,k:d.lc};panel()}
@@ -2462,7 +2469,7 @@ show('chop');
 (async()=>{
   let kk=null;try{kk=await idb('readonly',s=>s.get('kit'))}catch(e){}
   for(let y=0;y<4;y++)try{await setKit(y,kk?.[y]?.blob,kk?.[y]?.name)}catch(e){await setKit(y)}
-  try{LIB=await idb('readonly',s=>s.get('libidx'))||[]}catch(e){}
+  try{LIB=await idb('readonly',s=>s.get('libidx'))||[];libFix()}catch(e){}
   try{const w=await idb('readonly',s=>s.get('bass'));if(w)await setBassWav(w.blob,w.name)}catch(e){}
   let r=null;try{r=await idb('readonly',s=>s.get('last'));if(r?.aud&&!r.files?.length)r.files=(await idb('readonly',s=>s.get('aud:'+r.aud)))?.files||[]}catch(e){}
   let sv=null;if(r?.pid)try{sv=await idb('readonly',s=>s.get('proj:'+r.pid));if(sv)PJ={id:sv.id,name:sv.name}}catch(e){}

@@ -203,6 +203,12 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #lvrec i{width:17px;height:17px;border-radius:50%;background:var(--terra);box-shadow:0 0 8px rgba(212,104,63,.6)}#lvrec b{display:none;font-variant-numeric:tabular-nums}#lvrec[aria-pressed=true]{box-shadow:0 0 0 3px var(--terra)}#lvrec[aria-pressed=true] i{border-radius:3px;animation:bl 1s steps(2) infinite}#lvrec.cnt i{display:none}#lvrec.cnt b{display:block}
 #lane{padding-top:0}.rul{display:flex;height:32px;position:relative}.rul>span{position:sticky;left:0;z-index:2;flex:none;width:88px;background:var(--deep)}#lru{position:relative;flex:none;height:32px;cursor:pointer;touch-action:none}#lru b{position:absolute;top:0;bottom:0;padding:5px 0 0 4px;border-left:1px solid #6b675f;font-size:13px;line-height:18px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}#sph::before{content:"";position:absolute;top:0;left:-7px;width:16px;height:16px;border-radius:4px 4px 9px 9px;background:var(--terra);box-shadow:0 1px 3px rgba(0,0,0,.5)}#sph.idle{background:var(--must);box-shadow:0 0 6px rgba(224,172,47,.6)}#sph.idle::before{background:var(--must)}
 #lazo{gap:7px;flex:0 1 95px}#cxr{display:flex;gap:16px;align-items:center}#cxr .sl{flex:none;width:112px}#cxr .hint{margin:0;flex:1}#cxr b{color:var(--white);font-weight:600}.bn.sel{background:var(--white)}.bn{touch-action:none;cursor:grab}#hed{position:relative}#eph{z-index:3}#eph[hidden]{display:none}.bn.now{box-shadow:inset 0 0 0 2px var(--terra)}.hh.now i{filter:brightness(1.35)}.bn.drag,.hh.drag{z-index:2;opacity:.85}#mvr{margin-top:12px}#mvr span{min-width:112px;text-align:center}
+.slist{position:relative;max-height:264px;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;background:var(--deep);box-shadow:inset 0 0 0 1px #45423e}
+.slist button{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:48px;margin:0;padding:0 14px;border:0;border-bottom:1px solid #2f2d2a;border-radius:0;background:none;box-shadow:none;color:var(--white);text-align:left;text-transform:none;font-size:15px;font-weight:500}
+.slist button:active{transform:none}.slist button:last-child{border-bottom:0}.slist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slist small{font-size:13px;color:var(--dim)}
+.slist i{width:0;height:0;border-left:11px solid #8a8479;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.slist .cur{background:#3a372f}.slist .cur i,.slist .pv i{border-left-color:var(--must)}.slist .pv{background:var(--must);color:var(--ink);font-weight:600}.slist .pv small{color:var(--ink)}.slist .pv i{border-left-color:var(--ink)}
+#ldlg .slist{max-height:44vh}#lcat{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px}#lcat button{flex:none;white-space:nowrap}#lcat button::before{display:none}#lmsg:empty{display:none}#ldlg>.row{margin-top:14px}#kitnow{align-self:center;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .lib{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px}.lib button{padding:0}.lib select{width:100%}
 #hbar{min-height:62px}.edbox{margin:0;max-height:340px}.edbox .lane>button{width:88px}.edbox .note{border-right:5px solid rgba(0,0,0,.28)}#fxbar{min-height:48px}
 #lvstrip{display:block;width:100%;height:72px;background:var(--deep);border-radius:14px;box-shadow:0 1px 0 #55514b;margin:14px 0;cursor:pointer}
@@ -323,9 +329,10 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 13:24</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 16:33</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><label class="lb2" for="bpm">Tempo of the song</label><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><label class="lb2" for="fitn">Fit to:</label><div class="row"><input id="fitn" type="number" step="1" min="40" max="240" inputmode="decimal"><button id="fitgo" class="pri">Fit</button><button id="fitoff">Remove</button></div><p class="hint" id="fith" style="margin:10px 0 0"></p><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
+<dialog id="ldlg" aria-labelledby="ldt"><div class="dh"><h2 id="ldt">My sounds</h2><button id="lclose">Close</button></div><div class="chips" id="lcat"></div><div id="llist"></div><p class="hint" id="lmsg" role="status"></p><div class="row"><button id="ladd">Add to my sounds</button><button id="lfile">Load files to pads</button></div><input id="libf" type="file" multiple accept="audio/*,.wav,.mp3,.aif,.aiff,.zip" hidden></dialog>
 <dialog id="xdlg" aria-labelledby="xdt"><div class="dh"><h2 id="xdt">Add an effect</h2><button id="xclose">Close</button></div><p class="hint" style="margin:0 0 12px">Works on all your stems together. The app always runs the effects in the best order: repairs first, limiter last.</p><div id="xlist"></div></dialog>
 <dialog id="adlg"><p id="atxt"></p><div class="row"><button value="save" class="pri">Save</button><button value="drop">Don't save</button><button value="">Cancel</button></div></dialog>
 <dialog id="fdlg" aria-labelledby="ftxt"><p id="ftxt"></p><div class="row"><button id="fsave" class="pri">Save file</button><button id="fno">Close</button></div></dialog>
@@ -1072,13 +1079,13 @@ const putSmp=()=>idbPut(smpOut(),'smp:'+sig).catch(()=>say('This browser could n
 async function loadSmp(){UB={};let m=forceSmp;forceSmp=null;const f=!!m;if(!m)try{m=await idb('readonly',s=>s.get('smp:'+sig))}catch(e){}for(const[k,v]of Object.entries(m||{}))try{await addU(k,v.blob,v.name)}catch(e){}if(f)putSmp()}
 async function loadPads(files){ // flere filer på én gang fylder de næste pads
   const l=[...files].filter(f=>!/\.zip$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true})),st=sel,end=(Math.floor(st/16)+1)*16;if(!l.length||st<U0)return;
-  mark();let n=0,bad=0;for(let q=0,i=st;q<l.length&&i<end;q++)try{const sid='s'+Date.now().toString(36)+q;await addU(sid,l[q],l[q].name);S.pads[key(i)]={v:80,p:0,...S.pads[key(i)],sid,name:'',sh:0,en:0};i++;n++}catch(e){bad++}
+  mark();let n=0,bad=0;for(let q=0,i=st;q<l.length&&i<end;q++)try{const sid='s'+Date.now().toString(36)+q;await addU(sid,l[q],l[q].name);S.pads[key(i)]={v:80,p:0,...S.pads[key(i)],sid,name:'',sh:0,en:0};delete S.pads[key(i)].lid;if($('ldlg').open)$('ldlg').close();i++;n++}catch(e){bad++}
   save();putSmp();pads();side();seqDraw();nowTxt();draw();say(n?`Loaded ${n} sample${n>1?'s':''}${bad?`, ${bad} could not be read`:''}.`:'Those files could not be read. Try WAV or MP3.',!n);if(n===1)hit(st);
 }
 function uSide(){
   const k=key(sel),u=uOf(k),p=S.pads[k]||{},nb=Math.floor((sel-U0)/16)+1;
-  $('eqbox').innerHTML=`<div class="eq"><div class="row"><button data-upick>${u?'Replace sample':'Load samples'}</button>${u?'<button data-uclear>Clear pad</button>':''}${nb===S.ub?'<button data-udel>Remove bank</button>':''}</div>
-    ${u?`<p style="margin:0">${esc(u.name)}</p><div class="cols"><label class="sl"><span>Volume</span><output>${p.v??80}</output>${KNOB('id="uv" data-uv="v"',p.v??80,0,110)}</label><label class="sl"><span>Pitch</span><output>${p.p>0?'+':''}${p.p||0}</output>${KNOB('id="up" data-uv="p"',p.p||0,-24,24)}</label></div><div class="row"><button data-ucut aria-pressed="${!!p.cut}">Cuts the chops</button><span class="hint" style="margin:0;flex:1 1 180px">${p.cut?'Playing this pad stops the chop that is playing.':'This pad plays on top of the chops.'}</span></div>`:'<p style="margin:0">Pick one file for this pad, or several at once to fill the next pads too.</p>'}</div>`;
+  $('eqbox').innerHTML=`<div class="eq"><div class="row"><button data-usnd>My sounds</button><button data-upick>${u?'Replace sample':'Load samples'}</button>${u?'<button data-uclear>Clear pad</button>':''}${nb===S.ub?'<button data-udel>Remove bank</button>':''}</div>
+    ${u?`<p style="margin:0">${esc(u.name)}</p><div class="cols"><label class="sl"><span>Volume</span><output>${p.v??80}</output>${KNOB('id="uv" data-uv="v"',p.v??80,0,110)}</label><label class="sl"><span>Pitch</span><output>${p.p>0?'+':''}${p.p||0}</output>${KNOB('id="up" data-uv="p"',p.p||0,-24,24)}</label></div><div class="row"><button data-ucut aria-pressed="${!!p.cut}">Cuts the chops</button><span class="hint" style="margin:0;flex:1 1 180px">${p.cut?'Playing this pad stops the chop that is playing.':'This pad plays on top of the chops.'}</span></div>`:'<p style="margin:0">Pick from My sounds, or load files. Several files at once fill the next pads too.</p>'}</div>`;
 }
 const COL=['#e0ac2f','#d4683f','#ece5d6','#93a267','#7fa0ac','#b0788a','#a98a63','#9b958b'];
 const key=i=>i>=U0?'u:'+(i-U0):S.mode+':'+i,beatS=()=>60/S.bpm,bpmP=()=>S.fit||S.bpm,beatP=()=>60/bpmP(),LT=()=>S.fit?.04:.001,mod=(a,b)=>((a%b)+b)%b,rnd=t=>Math.round(t*1e4)/1e4;
@@ -1615,7 +1622,7 @@ const BM=[['play','As played','Every note starts where the bass stem starts it, 
 const tmNow=()=>{const f=t=>!S.dr[t].qz?'play':S.dr[t].qz===100&&S.dr[t].qg==='g'?'g':S.dr[t].qz===100&&S.dr[t].qg===.25?'16':'',a=f('kick');return TY.every(t=>f(t)===a)?a:''};
 const cxTxt=()=>`${S.bs.cx===50?'0: every note from your bass stem, and nothing else.':S.bs.cx<50?'Joins repeated notes and keeps only the strongest ones.':`Your bass stem plus extra notes that fit the melody${AN.key?` and the scale (${AN.key.name})`:''}.`} <b>${plan().B.length} notes</b> in the song.`;
 let cxRaf=0;const cxLive=()=>{if(!cxRaf)cxRaf=requestAnimationFrame(()=>{cxRaf=0;PL=null;cvDraw('bs');edTurn();const h=$('cxh');if(h)h.innerHTML=cxTxt()})}; // tegn sporet, mens der drejes
-function panel(){panel_();edMark()}
+function panel(){panel_();edMark();slFix(TP.querySelector('.slist'))}
 function panel_(){
   const h=[];
   if(isB()){const l=laneOf();
@@ -2470,18 +2477,18 @@ $('pnow').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('psave').click(
 $('plist').onclick=async e=>{const d=e.target.dataset;
   if(d.open)openProj(d.open);else if(d.file)fileProj(d.file).catch(()=>say('The project file could not be made.',1));
   else if(d.del){delId=d.del;projDraw()}else if(d.stems){wantId=d.stems;$('file').value='';$('file').click()}else if('no'in d){delId=need=null;projDraw()}else if(d.yes){delId=null;await delProj(d.yes);projDraw()}};
-for(const D of[PD,AD,$('tdlg'),$('bdlg'),$('sdlg')]){D.addEventListener('keydown',e=>e.stopPropagation());D.addEventListener('keyup',e=>e.stopPropagation());D.addEventListener('click',e=>{if(e.target===D)D.close()})}
+for(const D of[PD,AD,$('tdlg'),$('bdlg'),$('sdlg'),$('ldlg')]){D.addEventListener('keydown',e=>e.stopPropagation());D.addEventListener('keyup',e=>e.stopPropagation());D.addEventListener('click',e=>{if(e.target===D)D.close()})}
 addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey)return;const k=e.key.toLowerCase();
   if(k==='s'){e.preventDefault();PJ?saveProj():openPanel()}else if(k==='z'&&!e.shiftKey&&!typing(e)){e.preventDefault();$('undo').click()}});
 
 $('side').addEventListener('click',e=>{const d=e.target.dataset;if(sel<U0)return;
-  if('upick'in d)$('padf').click();else if('uclear'in d){stopAll();edit(()=>delete S.pads[key(sel)]);pads();side();draw()}
+  if('usnd'in d)sndOpen();else if('upick'in d)$('padf').click();else if('uclear'in d){stopAll();edit(()=>delete S.pads[key(sel)]);pads();side();draw()}
   else if('ucut'in d){edit(()=>{const p=S.pads[key(sel)];p.cut=!p.cut});side()}
   else if('udel'in d){stopAll();edit(()=>{S.ub--;if(S.bn)delete S.bn[S.ub]});sel=0;picked=false;bank=0;pads();side();nowTxt();draw();say('Bank removed. Press Undo to bring it back.')}});
 $('side').addEventListener('input',e=>{const f=e.target.dataset.uv;if(!f)return;const k=key(sel),v=+e.target.value;S.pads[k][f]=v;PL=null;e.target.closest('.sl').querySelector('output').textContent=(f==='p'&&v>0?'+':'')+v;
   voices.forEach(o=>{if(o.k===k){if(f==='v')o.g[0]?.gain.setTargetAtTime(lv(v),ctx.currentTime,.01);else o.src[0]?.n.playbackRate.setTargetAtTime(rateOf(k),ctx.currentTime,.01)}})});
 $('padf').onchange=async e=>{const f=[...e.target.files];e.target.value='';if(f.length)await loadPads(f)};
-$('pads').addEventListener('click',e=>{const b=e.target.closest('.pad.mt');if(b){choose(+b.dataset.i);$('padf').click()}});
+$('pads').addEventListener('click',e=>{const b=e.target.closest('.pad.mt');if(b){choose(+b.dataset.i);if(LIB.length)sndOpen();else $('padf').click()}});
 
 /* ---------- lydbibliotek til Drummer ---------- */
 let LIB=[];const AUD=/\.(wav|wave|mp3|aiff?|flac|ogg|m4a)$/i; // LIB er kun navne; selve lydene ligger i browserens lager
@@ -2498,8 +2505,8 @@ const kindV1=path=>{const t=x=>{x=x.toLowerCase().replace(/[_.\-]+/g,' ');
 // lyde, der blev lagt ind med den gamle sortering, flyttes; det, du selv har flyttet, bliver liggende
 const libFix=()=>{let n=0;for(const x of LIB){if(x.v===2)continue;if(!x.man&&x.kind===kindV1(x.name)){const k=kindOf(x.name);if(k!=='other'&&k!==x.kind){x.kind=k;n++}}x.v=2}if(n)libIdx().catch(()=>{});return n};
 const libIdx=()=>idb('readwrite',s=>s.put(LIB,'libidx'));
-async function addSounds(files){
-  let l=[];const tk=trk; // lagt til fra bassen: så er det baslyde, uanset hvad filerne hedder
+async function addSounds(files,to){
+  let l=[];const tk=to?'':trk; // lagt til fra bassen: så er det baslyde, uanset hvad filerne hedder
   try{for(const f of files){if(/\.zip$/i.test(f.name)){say('Unpacking the zip …');await zipper();const z=await JSZip.loadAsync(f);z.forEach((p,e)=>{if(!e.dir&&!p.startsWith('__MACOSX')&&!/(^|\/)\._/.test(p)&&AUD.test(p))l.push({p,get:()=>e.async('blob')})})}else if(AUD.test(f.name))l.push({p:f.webkitRelativePath||f.name,get:async()=>f})}}
   catch(e){say('That zip could not be unpacked. Unpack it first, then choose the sounds.',1);return}
   if(!l.length){say('No sounds found. Choose WAV or MP3 files, or a zip with them.',1);return}
@@ -2509,9 +2516,9 @@ async function addSounds(files){
     const x={id:Date.now().toString(36)+i.toString(36),name,size:b.size,kind:tk==='bs'?'bass':kindOf(l[i].p),v:2};await idbPut({name,blob:new File([b],name)},'lib:'+x.id);LIB.push(x);got.push(x)}}
   catch(e){await libIdx().catch(()=>{});panel();say(/quota/i.test(e?.name||'')?`There was only room for ${got.length} of ${l.length} sounds.`:'The sounds could not be stored in this browser.',1);return}
   await libIdx();
-  if(got.length===1)return tk==='bs'?useBass(got[0].id):useLib(got[0].id,dy,true);
+  if(got.length===1&&!to)return tk==='bs'?useBass(got[0].id):useLib(got[0].id,dy,true);
   panel();const n=k=>got.filter(x=>x.kind===k).length,w=[['kick','kicks'],['snare','snares'],['hat','hi-hats'],['open','open hats'],['tom','toms'],['perc','percussion'],['ride','cymbals'],['bass','bass sounds'],['other','other']].filter(([k])=>n(k)).map(([k,t])=>n(k)+' '+t).join(', ');
-  say(`Added ${got.length-old} sounds: ${w}. ${tk==='bs'?'Pick one in the list.':'Pick them under each drum.'}`);
+  say(`Added ${got.length-old} sounds: ${w}. ${to?'':tk==='bs'?'Pick one in the list.':'Pick them under each drum.'}`);return got;
 }
 async function useLib(id,y,first){
   const x=LIB.find(x=>x.id===id),tok=++kitTok;if(!x)return;
@@ -2522,12 +2529,47 @@ const libFor=y=>{const k=TY[y],near={kick:[],snare:[],hat:['open'],open:['hat']}
 const kitId=y=>{const k=kit[y];return k.name?LIB.find(x=>k.lid?x.id===k.lid:x.name===k.name)?.id||'own':''};
 const KCAT=[['kick','Kicks'],['snare','Snares'],['hat','Hi-hats'],['open','Open hats'],['tom','Toms'],['perc','Percussion'],['ride','Cymbals'],['bass','Bass'],['other','Other']];let libC={y:-1,k:'kick'};
 const libIn=k=>LIB.filter(x=>x.kind===k).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));
+// lydlisten: første tryk spiller lyden, næste tryk på den samme vælger den
+let SPV={},spN=null,spT=0;const spBuf=new Map(),slTop={},slKey=w=>w==='kit'?'kit'+dy+libC.k:'pad'+LC;
+const slTxt=(c,v)=>v&&!c?'Tap to use':c?'In use':'';
+const slist=(w,rows,cur)=>`<div class="slist" data-k="${slKey(w)}" data-w="${w}" role="group" aria-label="Sounds. Tap once to hear, tap again to use">${rows.map(([id,n])=>{const v=SPV.k===slKey(w)&&SPV.id===id,c=id===cur;return`<button data-sd="${id}" class="${c?'cur':''} ${v?'pv':''}"><i></i><span>${esc(n.replace(AUD,''))}</span><small>${slTxt(c,v)}</small></button>`}).join('')}</div>`;
+function slFix(l){if(!l)return;const t=slTop[l.dataset.k],c=l.querySelector('.cur');l.scrollTop=t??(c?c.offsetTop-l.clientHeight/2+24:0)}
+document.addEventListener('scroll',e=>{const l=e.target;if(l.classList?.contains('slist'))slTop[l.dataset.k]=l.scrollTop},true);
+function spStop(){spT++;if(spN){const{n,g}=spN,t=ctx.currentTime;spN=null;try{g.gain.setTargetAtTime(0,t,.006);n.stop(t+.05)}catch(e){}}}
+async function spPlay(w,id){
+  spStop();const my=spT,y=dy;wake({type:'x'});let b;
+  try{if(w==='kit'&&id==='own')b=kit[y].buf;else if(!id)b=await builtin(y);
+    else{const q=w+id;b=spBuf.get(q);if(!b){const r=await idb('readonly',s=>s.get('lib:'+id)),d=await decode(await r.blob.arrayBuffer());b=w==='kit'?trim(d):shrink(d);if(!b)throw 0;spBuf.set(q,b);if(spBuf.size>24)spBuf.delete(spBuf.keys().next().value)}}
+  }catch(e){if(my===spT){const m='That sound could not be played. Try it as WAV.';say(m,1);$('lmsg').textContent=m}return}
+  if(my!==spT)return;const n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=b;g.gain.value=w==='kit'?.93*lv(S.dr[TY[y]].vol):1;n.connect(g).connect(master);n.start(ctx.currentTime+.005);const o=spN={n,g};n.onended=()=>{g.disconnect();if(spN===o)spN=null}}
+function slTap(b){
+  const l=b.parentNode,w=l.dataset.w,id=b.dataset.sd,k=l.dataset.k,cur=b.classList.contains('cur');
+  if(!cur&&SPV.k===k&&SPV.id===id){SPV={};spStop();if(w==='kit')pickKit(id);else padSnd(id);return}
+  SPV={k,id};for(const x of l.children){const v=x===b;x.classList.toggle('pv',v);x.lastChild.textContent=slTxt(x.classList.contains('cur'),v)}spPlay(w,id)}
+document.addEventListener('click',e=>{const b=e.target.closest?.('.slist button');if(b)slTap(b)});
+/* egne lyde på et pad */
+let LC='drums';const LCAT=()=>[['drums','Drums'],...KCAT],drumK=k=>k!=='bass'&&k!=='other',lcIn=k=>k==='drums'?KCAT.filter(c=>drumK(c[0])).flatMap(c=>libIn(c[0])):libIn(k);
+function sndDraw(){
+  const cs=LCAT().filter(([k])=>lcIn(k).length);if(cs.length&&!cs.some(c=>c[0]===LC))LC=cs[0][0];const u=S.pads[key(sel)]?.lid;
+  $('ldt').textContent=`Sound for pad ${sel%16+1}`;$('lcat').innerHTML=cs.map(([k,t])=>`<button data-lk="${k}" aria-pressed="${k===LC}">${t} ${lcIn(k).length}</button>`).join('');
+  $('llist').innerHTML=cs.length?slist('pad',lcIn(LC).map(x=>[x.id,x.name]),u):'<p class="hint" style="margin:0">Your library is empty. Add drum sounds, bass sounds or a zip with a whole folder. They stay here for all your projects.</p>';slFix($('llist').firstChild)}
+function sndOpen(){SPV={};$('lmsg').textContent='';if(!$('ldlg').open)$('ldlg').showModal();sndDraw()}
+async function padSnd(id){
+  const x=LIB.find(x=>x.id===id),k=key(sel),i=sel;if(!x||sel<U0)return;
+  try{const r=await idb('readonly',s=>s.get('lib:'+id)),sid='s'+Date.now().toString(36)+'l';await addU(sid,r.blob,x.name);mark();const{src,...o}=S.pads[k]||{};S.pads[k]={v:80,p:0,...o,sid,lid:id,name:'',sh:0,en:0};save();putSmp();$('ldlg').close();pads();side();seqDraw();nowTxt();draw();say(`Pad ${i%16+1} now uses ${x.name}.`);if(!run)hit(i)}
+  catch(e){$('lmsg').textContent=`${x.name} could not be played. Try it as WAV.`}}
+$('lclose').onclick=()=>$('ldlg').close();$('ldlg').addEventListener('close',()=>{SPV={};spStop()});
+$('lcat').onclick=e=>{const k=e.target.dataset.lk;if(k){LC=k;SPV={};spStop();sndDraw()}};
+$('lfile').onclick=()=>$('padf').click();$('ladd').onclick=()=>$('libf').click();
+$('libf').onchange=async e=>{const f=[...e.target.files];e.target.value='';if(!f.length)return;const t=setInterval(()=>$('lmsg').textContent=$('msg').textContent,120);
+  const g=await addSounds(f,true);clearInterval(t);$('lmsg').textContent=$('msg').textContent;if(g?.length)LC=g.some(x=>drumK(x.kind))?'drums':g[0].kind;SPV={};if($('ldlg').open)sndDraw()};
 function libPick(){
   const y=dy,k=kit[y],c=kitId(y),[a,b]=libFor(y),op=x=>`<option value="${x.id}" ${x.id===c?'selected':''}>${esc(x.name.replace(AUD,''))}</option>`;
   const own=TY[y],cnt=k=>LIB.filter(x=>k==='other'?!KCAT.some(c=>c[0]===x.kind&&k!==c[0]):x.kind===k).length;if(libC.y!==y){const cx=LIB.find(x=>x.id===c);libC={y,k:cx&&KCAT.some(q=>q[0]===cx.kind)&&cnt(own)===0?cx.kind:own}}
   const cats=[...KCAT].sort((p,q)=>(q[0]===own)-(p[0]===own)).filter(([k])=>k===own||cnt(k)),l=libIn(libC.k),cur=LIB.find(x=>x.id===c);
-  if(LIB.length)return`<div class="chips" id="libcat">${cats.map(([k,t])=>`<button data-lc="${k}" aria-pressed="${k===libC.k}">${t} ${cnt(k)}</button>`).join('')}</div><div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><select id="kitsel" aria-label="Sound for ${KN[y].toLowerCase()}"><option value="" ${c?'':'selected'}>Built-in ${KN[y].toLowerCase()}</option>${c==='own'?`<option value="own" selected>${esc(k.name.replace(AUD,''))}</option>`:''}${cur&&!l.includes(cur)?op(cur):''}${l.map(op).join('')}</select><button data-step="1" aria-label="Next sound">→</button></div>${cur?`<label class="mvk">This sound is filed under <select id="kitkind" aria-label="File this sound under">${KCAT.map(([k,t])=>`<option value="${k}" ${k===cur.kind?'selected':''}>${t}</option>`).join('')}</select></label>`:''}`;
-  return`<div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><select id="kitsel" aria-label="Sound for ${KN[y].toLowerCase()}"><option value="" ${c?'':'selected'}>Built-in ${KN[y].toLowerCase()}</option>${c==='own'?`<option value="own" selected>${esc(k.name.replace(AUD,''))}</option>`:''}${a[1].length?`<optgroup label="${KN[y]}s">${a[1].map(op).join('')}</optgroup>`:''}${b[1].length?`<optgroup label="Other sounds">${b[1].map(op).join('')}</optgroup>`:''}</select><button data-step="1" aria-label="Next sound">→</button></div>`;
+  const rows=[['',`Built-in ${KN[y].toLowerCase()}`],...(c==='own'?[['own',k.name]]:[]),...(LIB.length?[...(cur&&!l.includes(cur)?[cur]:[]),...l]:[]).map(x=>[x.id,x.name])],now=c==='own'?k.name:cur?cur.name:rows[0][1];
+  if(LIB.length)return`<div class="chips" id="libcat">${cats.map(([k,t])=>`<button data-lc="${k}" aria-pressed="${k===libC.k}">${t} ${cnt(k)}</button>`).join('')}</div><div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><span id="kitnow">${esc(now.replace(AUD,''))}</span><button data-step="1" aria-label="Next sound">→</button></div>${slist('kit',rows,c)}${cur?`<label class="mvk">This sound is filed under <select id="kitkind" aria-label="File this sound under">${KCAT.map(([k,t])=>`<option value="${k}" ${k===cur.kind?'selected':''}>${t}</option>`).join('')}</select></label>`:''}`;
+  return`<div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><span id="kitnow">${esc(now.replace(AUD,''))}</span><button data-step="1" aria-label="Next sound">→</button></div>${c==='own'?slist('kit',rows,c):''}`;
 }
 const bassId=()=>S.bs.snd!=='wav'||!bassWav?'':LIB.find(x=>bassWav.lid?x.id===bassWav.lid:x.name===bassWav.name)?.id||'own';
 const bassList=()=>{const s=[...LIB].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));return[s.filter(x=>x.kind==='bass'),s.filter(x=>x.kind!=='bass')]};
@@ -2546,7 +2588,7 @@ async function useBass(id){
 }
 async function pickBass(v){if(v&&v!=='own')return useBass(v);bassTok++;edit(()=>{S.bs.snd=v==='own'?'wav':'sub'});say(v==='own'?`Bass now uses ${bassWav.name}.`:'Bass uses the built-in sub bass.');bassHear()}
 async function pickKit(v){if(v==='own')return;if(v)return useLib(v,dy);kitTok++;await setKit(dy);await flips();saveKit();PL=null;if(run?.kind==='live')relive();panel();say(`${KN[dy]} uses the built-in sound.`);if(!run)keepAuto(drumHit(ctx,master,{y:dy,vel:.95},ctx.currentTime+.01))}
-$('tpanel').addEventListener('change',e=>{if(e.target.id==='kitsel')pickKit(e.target.value);if(e.target.id==='kitkind'){const x=LIB.find(x=>x.id===kitId(dy)),k=e.target.value;if(x){x.kind=k;x.man=1;libC={y:dy,k};libIdx().catch(()=>{});panel();say(`${x.name} is now filed under ${KCAT.find(q=>q[0]===k)[1].toLowerCase()}.`)}}if(e.target.id==='basssel')pickBass(e.target.value)});
+$('tpanel').addEventListener('change',e=>{if(e.target.id==='kitkind'){const x=LIB.find(x=>x.id===kitId(dy)),k=e.target.value;if(x){x.kind=k;x.man=1;libC={y:dy,k};libIdx().catch(()=>{});panel();say(`${x.name} is now filed under ${KCAT.find(q=>q[0]===k)[1].toLowerCase()}.`)}}if(e.target.id==='basssel')pickBass(e.target.value)});
 $('tpanel').addEventListener('click',e=>{const d=e.target.dataset;
   if(d.step&&trk==='dr'){const l=['',...(libC.y===dy?libIn(libC.k):libFor(dy)[0][1]).map(x=>x.id)],v=stepTo('k'+dy+libC.k,l,kitId(dy),+d.step);pickKit(v)}
   if(d.lc){libC={y:dy,k:d.lc};panel()}

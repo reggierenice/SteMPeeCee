@@ -1,4 +1,4 @@
-const C='stempeecee-1ab3956a',F=['./','jszip.min.js','lame.js','font.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='stempeecee-1e4abdc4',F=['./','jszip.min.js','lame.js','font.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('stempeecee-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 // siden selv hentes fra nettet, når der er net, så nye udgaver kommer med; ellers bruges den gemte

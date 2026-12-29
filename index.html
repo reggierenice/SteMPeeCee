@@ -319,7 +319,7 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 29 Dec 2026, 01:35</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version TEST 2</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="adlg"><p id="atxt"></p><div class="row"><button value="save" class="pri">Save</button><button value="drop">Don't save</button><button value="">Cancel</button></div></dialog>
@@ -331,35 +331,55 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;
 const AC=window.AudioContext||window.webkitAudioContext;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} // skal sættes før lydmotoren laves
-const ctx=new AC({latencyHint:'interactive'});
-const master=ctx.createGain(),lim=ctx.createDynamicsCompressor(),meter=ctx.createAnalyser();
-master.gain.value=.75;lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;lim.knee.value=0;meter.fftSize=1024;
-master.connect(lim).connect(ctx.destination);lim.connect(meter);
+let ctx,master,lim,meter;
+function engine(){ // selve lydmotoren; kan smides ud og laves forfra
+  ctx=new AC({latencyHint:'interactive'});master=ctx.createGain();lim=ctx.createDynamicsCompressor();meter=ctx.createAnalyser();
+  master.gain.value=.75;lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;lim.knee.value=0;meter.fftSize=1024;
+  master.connect(lim).connect(ctx.destination);lim.connect(meter);
+}
+engine();
+const decode=b=>(ctx.state==='closed'?new OfflineAudioContext(1,1,ctx.sampleRate):ctx).decodeAudioData(b);
+const strip3=()=>{const lo=ctx.createBiquadFilter(),mi=ctx.createBiquadFilter(),hi=ctx.createBiquadFilter();
+  lo.type='lowshelf';lo.frequency.value=150;mi.type='peaking';mi.frequency.value=1000;mi.Q.value=.7;hi.type='highshelf';hi.frequency.value=5000;
+  lo.connect(mi).connect(hi).connect(master);return{eq:[lo,mi,hi],in:lo,out:hi}};
 // iPhone: en lydløs afspiller i baggrunden får lyden ud, selv om telefonen står på lydløs
 const quiet=(()=>{const n=4000,b=new Uint8Array(44+n).fill(128),d=new DataView(b.buffer),t=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
   t(0,'RIFF');d.setUint32(4,36+n,true);t(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);t(36,'data');d.setUint32(40,n,true);
   const a=document.createElement('audio');a.src='data:audio/wav;base64,'+btoa(String.fromCharCode(...b));a.loop=true;a.setAttribute('playsinline','');return a})();
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let warned=0;
-let stale=0,reviving=0,hidAt=0;
-// iPhone: efter en tur i baggrunden siger lydmotoren tit "running", selv om intet kommer ud. Kun en rigtig stop/start vækker den.
-async function revive(tap){
-  if(reviving||document.hidden)return;reviving=1;const lim_=(p,ms)=>Promise.race([p.catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
-  try{if(navigator.audioSession){navigator.audioSession.type='auto';navigator.audioSession.type='playback'}}catch(e){}
-  if(ios){try{quiet.pause();quiet.currentTime=0}catch(e){}quiet.play().catch(()=>{})}
-  const p=ctx.state==='running'?ctx.suspend():Promise.resolve();const q=p.catch(()=>{}).then(()=>ctx.resume());if(tap)ctx.resume().catch(()=>{});
-  await lim_(q,900);if(tap&&ctx.state==='running')stale=0;reviving=0;
+// stale: 1 = telefonen har haft os i baggrunden, så lydmotoren er død eller upålidelig, til den er bygget ny inden i et tryk
+let stale=0,hidAt=0,born=0,backT=0,okT=0;const quietSrc=quiet.src,mob=ios||phone;
+const sess=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+function mute_(){ // slip alt, der holder fast i telefonens lyd; først da nulstiller iPhone den
+  const old=ctx;try{quiet.pause();quiet.removeAttribute('src');quiet.load()}catch(e){}
+  sess('auto');if(old.state!=='closed')try{old.close().catch(()=>{})}catch(e){}
 }
+function rebuild(tap){
+  if(busy||document.hidden)return false;if(!mob&&!stale)return false;
+  try{if(run||song||voices.length)stopAll()}catch(e){}
+  voices.forEach(v=>clearTimeout(v.timer));voices=[];autos=[];ticks=[];song=null;run=null;clock=null;live.clear();fxHeld.clear();seqOn.clear();if(G)G.dead=1;G=null;
+  mute_();sess('playback');engine();stems.forEach(s=>Object.assign(s,strip3()));applyEq();
+  ctx.resume().catch(()=>{});if(ios){try{quiet.src=quietSrc;quiet.loop=true;quiet.play().catch(()=>{})}catch(e){}}
+  const me=ctx;born=performance.now();me.onstatechange=()=>{if(me===ctx&&me.state==='interrupted'&&!document.hidden)stale=1};
+  if(tap){const t=me.currentTime;clearTimeout(okT);okT=setTimeout(()=>{if(me!==ctx||document.hidden)return;if(me.state==='running'&&me.currentTime>t){stale=0;$('nosnd').hidden=true;say('Sound is on.')}else say('Tap once more to wake the sound.')},450)}
+  transport();lights();return true;
+}
+let downT=0;
 const wake=e=>{
-  if(stale&&e.type&&e.type!=='x'&&e.type!=='pointerdown'){revive(true);return}
+  const t=e.type;if(t==='pointerdown')downT=performance.now();
+  if(stale&&t&&t!=='x'&&t!=='pointerdown'&&t!=='pointerup'){if(performance.now()-born<350&&born>downT)return;clearTimeout(backT);if(rebuild(true))return} // iPhone tillader kun lyd inde i touchend, click eller et tastetryk
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
-  if(ios&&quiet.paused&&e.type!=='pointerdown')quiet.play().catch(()=>{});
-  if(e.type==='click')setTimeout(()=>{if(ctx.state!=='running'){warned=1;say('Sound is blocked here. Tap a pad again, or open this page in your phone browser.',1)}else if(warned){warned=0;say('Sound is on.')}},500);
+  if(ios&&quiet.paused&&t!=='pointerdown'){if(!quiet.getAttribute('src'))quiet.src=quietSrc;quiet.play().catch(()=>{})}
+  if(t==='click'&&!stale)setTimeout(()=>{if(stale)return;if(ctx.state!=='running'){warned=1;say('Sound is blocked here. Tap a pad again, or open this page in your phone browser.',1)}else if(warned){warned=0;say('Sound is on.')}},500);
 };
 for(const n of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(n,wake,true);
-const hidden_=()=>{if(hidAt)return;hidAt=Date.now();quiet.pause();if(ios||phone)try{if(run)stopAll()}catch(e){}};
-const shown_=()=>{if(!hidAt||document.hidden)return;const n=Date.now()-hidAt;hidAt=0;if(!(ios||phone)||n<400)return;stale=1;revive();$('nosnd').hidden=false;clearTimeout(shown_.t);shown_.t=setTimeout(()=>$('nosnd').hidden=true,45000)};
+const hidden_=()=>{if(hidAt||!mob)return;hidAt=performance.now();stale=1;clearTimeout(backT);clearTimeout(okT);try{if(run)stopAll()}catch(e){}if(!busy)mute_()};
+const shown_=()=>{if(!hidAt||document.hidden)return;hidAt=0;stale=1;say('Tap once to wake the sound.');$('nosnd').hidden=false;
+  clearTimeout(backT);backT=setTimeout(()=>{if(stale&&!document.hidden)rebuild(false)},1200)}; // iPhone afviser lyd det første øjeblik efter, at man er tilbage
 document.addEventListener('visibilitychange',()=>document.hidden?hidden_():shown_());addEventListener('pagehide',hidden_);addEventListener('pageshow',shown_);
+// hold øje: står uret stille, mens musikken burde spille, er lyden død
+let seenT=-1,stuck=0;setInterval(()=>{if(!mob||document.hidden||stale||!run&&!voices.length){stuck=0;return}if(ctx.currentTime===seenT){if(++stuck===3){stale=1;$('nosnd').hidden=false;say('The phone turned the sound off. Tap once to wake it.',1)}}else stuck=0;seenT=ctx.currentTime},400);
 
 const ASR=22050,HOP=256,N=512;
 const KEYS=['KeyZ','KeyX','KeyC','KeyV','KeyA','KeyS','KeyD','KeyF','KeyQ','KeyW','KeyE','KeyR','Digit1','Digit2','Digit3','Digit4'];
@@ -407,7 +427,7 @@ async function take(files,old){why='';
     const got=[],bad=[],empty=[];
     for(let i=0;i<list.length;i++){
       say(`Reading stem ${i+1} of ${list.length} …`);await tick();
-      try{const b=await ctx.decodeAudioData(await list[i].get());
+      try{const b=await decode(await list[i].get());
         silent(b)?empty.push(list[i].name):got.push({name:list[i].name,buf:shrink(b)})}catch(e){bad.push(list[i].name);why=e?.name||e?.message||''}
     }
     if(!got.length){say('These files could not be read as audio. Try the WAV version from Suno.',1);return}
@@ -424,10 +444,7 @@ async function take(files,old){why='';
 async function setSong(list){
   stems.forEach(s=>s.out.disconnect());
   stems=list.map(s=>{
-    const lo=ctx.createBiquadFilter(),mi=ctx.createBiquadFilter(),hi=ctx.createBiquadFilter();
-    lo.type='lowshelf';lo.frequency.value=150;mi.type='peaking';mi.frequency.value=1000;mi.Q.value=.7;hi.type='highshelf';hi.frequency.value=5000;
-    lo.connect(mi).connect(hi).connect(master);
-    return{...s,eq:[lo,mi,hi],in:lo,out:hi};
+    return{...s,...strip3()};
   });
   dur=Math.max(...stems.map(s=>s.buf.duration));envs={};HC={};AN={dr:null,bs:null};anJob++;PL=null;hist=[];bank=0;sel=0;picked=false;openEq=-1;
   sigNow();
@@ -782,7 +799,7 @@ const pkOf=b=>{const d=b.getChannelData(0),n=12,w=d.length/n;let mx=.001;const r
 function refU(p){const q=p.src,st=stems.find(s=>s.name===q.s);if(!st)return null;const b=st.buf,r=b.sampleRate,a=Math.max(0,Math.round(q.a*r)),n=Math.max(64,Math.min(b.length-a,Math.round((q.b-q.a)*r)));if(a>=b.length-64)return null;
   const o=ctx.createBuffer(b.numberOfChannels,n,r),fi=Math.round(.0008*r),fo=Math.min(Math.round((q.f||.012)*r),Math.floor(n*.4));for(let c=0;c<b.numberOfChannels;c++){const d=o.getChannelData(c);d.set(b.getChannelData(c).subarray(a,a+n));for(let i=0;i<fi&&i<n;i++)d[i]*=i/fi;for(let i=0;i<fo;i++)d[n-1-i]*=i/fo}
   return UB[p.sid]={buf:o,name:p.name||q.s,pk:pkOf(o),ref:1}}
-async function addU(sid,blob,name){const b=shrink(await ctx.decodeAudioData(await blob.arrayBuffer()));UB[sid]={buf:b,blob,name,pk:pkOf(b)}}
+async function addU(sid,blob,name){const b=shrink(await decode(await blob.arrayBuffer()));UB[sid]={buf:b,blob,name,pk:pkOf(b)}}
 const smpOut=()=>{const o={};for(const[k,p]of Object.entries(S.pads))if(isU(k)&&UB[p.sid]?.blob)o[p.sid]={blob:UB[p.sid].blob,name:UB[p.sid].name};return o};
 const putSmp=()=>idbPut(smpOut(),'smp:'+sig).catch(()=>say('This browser could not store the sample, so load it again next time.',1));
 async function loadSmp(){UB={};let m=forceSmp;forceSmp=null;const f=!!m;if(!m)try{m=await idb('readonly',s=>s.get('smp:'+sig))}catch(e){}for(const[k,v]of Object.entries(m||{}))try{await addU(k,v.blob,v.name)}catch(e){}if(f)putSmp()}
@@ -1194,7 +1211,7 @@ const BASS=[{id:'sub',name:'Sub bass',play(c,out,n,at,end){ // flere lyde kan ti
   s.connect(q).connect(g).connect(out);s.start(at,off);s.stop(z);return{n:s,g}}}];
 const bassNow=()=>S.bs.snd==='wav'&&bassWav?BASS[1]:BASS[0];
 async function setBassWav(blob,name){
-  const b=trim(await ctx.decodeAudioData(await blob.arrayBuffer()));if(!b)throw Error('silent');
+  const b=trim(await decode(await blob.arrayBuffer()));if(!b)throw Error('silent');
   const L=Math.round(b.duration*ASR),o=new OfflineAudioContext(1,L+Math.round(.4*ASR),ASR),n=o.createBufferSource();n.buffer=b;n.connect(o.destination);n.start();const mono=(await o.startRendering()).getChannelData(0);
   const r=(await findBass(mono)).sort((a,b)=>b.d-a.d)[0];const nm=!r&&noteOf(name);bassWav={buf:b,name,blob,mono,m:r?r.m:nm||36,heard:!!(r||nm)};
 }
@@ -1221,7 +1238,7 @@ function trim(b){let pk=0;const c=Array.from({length:b.numberOfChannels},(_,i)=>
   const L=Math.min(b.length-s,Math.round(3*b.sampleRate)),o=ctx.createBuffer(c.length,L,b.sampleRate);c.forEach((d,i)=>{const q=o.getChannelData(i);for(let j=0;j<L;j++)q[j]=d[s+j]/pk*.9});return o}
 async function setKit(y,blob,name){
   if(!blob){kit[y]={buf:await builtin(y),name:''};return}
-  const b=trim(await ctx.decodeAudioData(await blob.arrayBuffer()));if(!b)throw Error('silent');kit[y]={buf:b,name,blob};
+  const b=trim(await decode(await blob.arrayBuffer()));if(!b)throw Error('silent');kit[y]={buf:b,name,blob};
 }
 async function flips(){ // vend samplet, hvis det svinger modsat originalen, så de ikke æder hinanden
   if(!AN.dr)return;const x=(await env('drums')).x;
@@ -2155,7 +2172,7 @@ show('chop');
   if(sv&&PJ)savedJ=normJ(upgrade(JSON.parse(JSON.stringify(sv.state))));badge();
 })();
 $('nosnd').onclick=()=>{save();putLast().catch(()=>{}).then(()=>location.reload())};
-if(location.protocol==='file:')window.__t={spots:()=>SPOT,get stale(){return stale},allBanks,get S(){return S},get slices(){return slices},get stems(){return stems},get voices(){return voices},master,ctx,dbg:0,get clock(){return clock},PREraw:()=>PRE,get LIB(){return LIB},kindOf,audOK,get PJ(){return PJ},get UB(){return UB},key,get dirty(){return dirty()},idb,allProj,get run(){return run},render,renderBuf,liveBuf,FX,get G(){return G},get seqOn(){return seqOn},get held(){return fxHeld},startLive,prep,allDraw,songEvents,plan,kit,get wav(){return bassWav},get AN(){return AN},get autos(){return autos}};
+if(location.protocol==='file:')window.__t={spots:()=>SPOT,get stale(){return stale},allBanks,get S(){return S},get slices(){return slices},get stems(){return stems},get voices(){return voices},get lim(){return lim},get master(){return master},get ctx(){return ctx},dbg:0,get clock(){return clock},PREraw:()=>PRE,get LIB(){return LIB},kindOf,audOK,get PJ(){return PJ},get UB(){return UB},key,get dirty(){return dirty()},idb,allProj,get run(){return run},render,renderBuf,liveBuf,FX,get G(){return G},get seqOn(){return seqOn},get held(){return fxHeld},startLive,prep,allDraw,songEvents,plan,kit,get wav(){return bassWav},get AN(){return AN},get autos(){return autos}};
 }
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>

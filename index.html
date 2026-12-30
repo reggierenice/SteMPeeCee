@@ -403,7 +403,7 @@ body.dt :is(#lanewrap,#ed,#hed){scrollbar-width:thin;scrollbar-color:#5b5751 tra
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 30 Dec 2026, 21:11</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 30 Dec 2026, 22:05</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><label class="lb2" for="bpm">Tempo of the song</label><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><label class="lb2" for="fitn">Fit to:</label><div class="row"><input id="fitn" type="number" step="1" min="40" max="240" inputmode="decimal"><button id="fitgo" class="pri">Fit</button><button id="fitoff">Remove</button></div><p class="hint" id="fith" style="margin:10px 0 0"></p><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="ldlg" aria-labelledby="ldt"><div class="dh"><h2 id="ldt">My sounds</h2><button id="lclose">Close</button></div><div class="chips" id="lcat"></div><div id="llist"></div><p class="hint" id="lmsg" role="status"></p><div class="row"><button id="ladd">Add to my sounds</button><button id="lfile">Load files to pads</button></div><input id="libf" type="file" multiple accept="audio/*,.wav,.mp3,.aif,.aiff,.zip" hidden></dialog>
@@ -3182,7 +3182,7 @@ show('chop');
 
 if(location.protocol==='file:')window.__t={midiIn,spots:()=>SPOT,get stale(){return stale},allBanks,get S(){return S},get slices(){return slices},get stems(){return stems},get voices(){return voices},get lim(){return lim},get master(){return master},get ctx(){return ctx},dbg:0,get clock(){return clock},PREraw:()=>PRE,get LIB(){return LIB},kindOf,audOK,get PJ(){return PJ},get UB(){return UB},key,get dirty(){return dirty()},idb,allProj,get run(){return run},render,renderBuf,liveBuf,FX,get G(){return G},get seqOn(){return seqOn},get held(){return fxHeld},startLive,prep,allDraw,songEvents,plan,kit,FBx:()=>FW,winsOf,get SB(){return SB},auOn,auBuf,auD,auSync,auAdd,AUS,get auSel(){return auSel},fxFill,fxReady,get wav(){return bassWav},get AN(){return AN},get autos(){return autos},get edBar(){return edBar},get pos(){return pos},parE,ownE,get sfxN(){return sfxN},get sfxL(){return sfxL},get PROF(){return PROF},sfxProf,sfxSync,sfxSolo:()=>sfxSolo,get clipN(){return clipN},bkReady,ORI,get bk(){return[bkQ.length,bkBusy]},get BW(){return BW},hitOf,upgrade};
 /* ---------- pc: samme dele, stillet op på én skærm ---------- */
-const q1=x=>document.querySelector(x),DTQ=matchMedia('(min-width:1100px) and (min-height:560px) and (hover:hover)'),dtM=[];
+const q1=x=>document.querySelector(x),APP=location.protocol==='app:',DTQ=matchMedia('(min-width:1100px) and (min-height:560px)'+(APP?'':' and (hover:hover)')),dtM=[];
 const DTP=()=>[['#tabs','header',null,1],['#lcd','#dlcd'],['#arr>.tpb','#dpl','dsong'],['#livesec>.tpb','#dpl','dlive'],['#lanewrap','#dpl'],['#addt','#dpl'],
   ['#padsec','#dL','dpads'],['#lvwork>div:first-child','#dL','tlive'],
   ['#blocks','#dC','tseq'],['#seq .trans','#dC','tseq'],['#screen','#dC'],['.fold[data-fold=chopinto]','#dC'],['.fold[data-fold=fine]','#dC'],['#ednav','#dC','tseq'],['#ed','#dC','tseq'],['#evbar','#dC','tseq'],['#tpanel','#dC'],
@@ -3262,6 +3262,7 @@ function midiIn(ev){const[a,b,c]=ev.data,st=a&0xf0,ch=a&15;if(a===0xfa||a===0xfb
   else if(st===0xb0)midiCC(ch,b,c)}
 if(MD.on&&navigator.requestMIDIAccess)midiOn(true);
 if(DTQ.matches)layout();
+if(APP)$('phint').textContent='Projects live on this computer. Save one to a file to back it up or move it. Open the file again with Load.';
 }
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>

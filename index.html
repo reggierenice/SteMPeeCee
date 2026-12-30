@@ -37,8 +37,8 @@ button{min-height:44px;padding:0 15px;border:0;border-radius:11px;background:lin
 button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--lip)}
 button:disabled{opacity:.38;cursor:default}
 /* til/fra-taster har en lampe */
-button[aria-pressed]:not([data-t],[data-sk],.dsel,[data-ea],[data-set],[data-lc],[data-sx],[data-st],[data-m],[data-p],[data-q],[data-n],[data-lq],[data-fp],[data-hold],[data-pre],[data-fb],[data-ft],[data-tm],[data-dy],[data-b],[data-trk],[data-c],.chip,.tile,#rec,.tic,.ply)::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--deep);box-shadow:inset 0 1px 1px #000,0 0 0 1px #5f5b55;vertical-align:1px}
-button[aria-pressed=true]:not([data-t],[data-sk],.dsel,[data-ea],[data-set],[data-lc],[data-sx],[data-st],[data-m],[data-p],[data-q],[data-n],[data-lq],[data-fp],[data-hold],[data-pre],[data-fb],[data-ft],[data-tm],[data-dy],[data-b],[data-trk],[data-c],.chip,.tile,#rec,.tic,.ply)::before{background:var(--must);box-shadow:0 0 0 1px #6d5414,0 0 9px rgba(224,172,47,.75)}
+button[aria-pressed]:not([data-t],[data-sk],.dsel,[data-ea],[data-set],[data-lc],[data-sx],[data-st],[data-m],[data-p],[data-q],[data-n],[data-lq],[data-fp],[data-hold],[data-pre],[data-xp],[data-xs],[data-xq],[data-aua],[data-aus],[data-fv],[data-fb],[data-ft],[data-tm],[data-dy],[data-b],[data-trk],[data-c],.chip,.tile,#rec,.tic,.ply)::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--deep);box-shadow:inset 0 1px 1px #000,0 0 0 1px #5f5b55;vertical-align:1px}
+button[aria-pressed=true]:not([data-t],[data-sk],.dsel,[data-ea],[data-set],[data-lc],[data-sx],[data-st],[data-m],[data-p],[data-q],[data-n],[data-lq],[data-fp],[data-hold],[data-pre],[data-xp],[data-xs],[data-xq],[data-aua],[data-aus],[data-fv],[data-fb],[data-ft],[data-tm],[data-dy],[data-b],[data-trk],[data-c],.chip,.tile,#rec,.tic,.ply)::before{background:var(--must);box-shadow:0 0 0 1px #6d5414,0 0 9px rgba(224,172,47,.75)}
 /* valg mellem flere: én fordybning, én hvid kappe */
 .seg,#modes,#play,#quant,#blen,#banks:not(:empty){display:flex;flex-wrap:wrap;gap:3px;padding:4px;border-radius:14px;background:var(--well);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 #45423e}
 :is(.seg,#modes,#play,#quant,#blen,#banks)>button{flex:1 1 52px;min-height:44px;padding:0 6px;border-radius:10px;background:none;box-shadow:none;color:var(--dim);white-space:nowrap}
@@ -221,10 +221,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #lvstrip{display:block;width:100%;height:72px;background:var(--deep);border-radius:14px;box-shadow:0 1px 0 #55514b;margin:14px 0;cursor:pointer}
 #fxset{display:grid;gap:16px;align-content:start}#fxset label:not(.sl){display:block;margin-bottom:7px}#lvqf{margin:16px 0 0}
 @media(max-width:759px){
- [data-tab=seq] main{display:flex;flex-direction:column}[data-tab=seq] :is(#seq,#work){display:contents}
- [data-tab=seq] :is(#blocks,#blenf,.trans,#padsec){order:1}[data-tab=seq] .trans{margin-bottom:14px}
- [data-tab=seq] :is(#ednav,#ed,#evbar){order:2}[data-tab=seq] #ed{margin-top:20px;flex:none}[data-tab=seq] #bset{order:3;margin:20px 0}[data-tab=seq] #side{order:4}
- [data-tab=seq] #blenf legend{display:none}[data-tab=seq] #blocks{flex:none}
  #lvstrip{height:56px}button{padding-inline:13px}.pad.fxp{padding-block:6px;gap:3px}.fxp .ic{width:42%}.fxp .n{flex:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -262,6 +258,34 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 #nopad{display:none}#side.none>:not(#head,#nopad),#side.none #head>:not(h2){display:none!important}#side.none>#nopad{display:block}
 .fth{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px}.fth output{font-weight:600;font-variant-numeric:tabular-nums}
 .ftg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ftg button{padding-left:4px;padding-right:4px;white-space:nowrap}#ftr>.rs{margin-top:12px}
+/* folder: streg, navn til venstre, det valgte til højre */
+.fold{border-top:1px solid #4b4843}.fold:last-child{border-bottom:1px solid #4b4843}
+.fh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 2px;border-radius:0;background:none;box-shadow:none!important;transform:none!important;text-align:left}
+.fh b{flex:none;font-size:18px;font-weight:600;letter-spacing:-.01em}.fh small{flex:1;min-width:0;font-size:14px;color:var(--dim);text-align:right;text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh::after{content:"";flex:none;width:8px;height:8px;margin:-5px 5px 0 2px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .12s}.fh[aria-expanded=true]::after{transform:rotate(225deg);margin-top:5px}.fh[aria-expanded=true] small{visibility:hidden}
+.fb{display:grid;gap:16px;padding:4px 0 22px}.fb label:not(.sl,.aub,.mvk),.fb legend{display:block}.fb>div>label:not(.sl,.aub,.mvk){margin-bottom:7px}#fxed{display:grid;gap:16px}
+#grid,#sfx,#blenf,#bset,#lvqf{margin:0!important}#ptitle{display:none}#seq{margin-bottom:14px}#seq .fold{margin-bottom:12px}#screen{margin-bottom:0}#screen+.fold,#screen+*+.fold{border-top:0}[data-tab=chop] .fold[data-fold=chopinto]{margin-bottom:14px}
+#padsec .fold,#col2{margin-top:0}#padsec>.fold{margin-top:16px}#stemcut{margin-top:12px}#work>div,#lvwork>div{min-width:0}#work,#lvwork{gap:0}#col2 .fold:first-child{margin-top:-1px}#lvwork>div:last-child{margin-top:18px}
+#side>p:last-child{margin:0}
+.thd{flex-wrap:nowrap}.thd h2{flex:1;font-size:22px!important;margin:0!important}#tpanel{gap:12px;margin:12px 0 0}#tpanel .folds{margin-top:8px}#arr>.fold{margin-top:0;border-top:0}#tpanel .folds:empty+*{border-top:1px solid #4b4843}
+#addt{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 14px;border-bottom:1px solid #4b4843;scrollbar-width:none}#addt::-webkit-scrollbar{display:none}#addt button{flex:none}#addt:empty{padding:0}#lanewrap{margin:12px 0}
+#mvr{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:0}#mvr>span{grid-column:1/-1;color:var(--dim);font-size:14px;text-transform:lowercase;text-align:left;margin-bottom:-2px}#mvr>button{padding:0;height:52px}#mvr .seg>button{flex-basis:0}
+.trans{flex-wrap:nowrap;margin-bottom:0}.trans>button{flex:1 1 auto;white-space:nowrap}.trans>.tic{flex:0 0 46px}
+/* valg må gerne fylde to rækker, men aldrig klippes */
+:is(.seg,#modes,#play,#quant,#blen,#banks)>button{flex:1 1 auto;padding:0 8px}.seg.g2>button{flex-basis:45%!important}.seg.g3>button{flex-basis:30%!important}.stem{flex-basis:46px}.seg>button::before{display:none!important}
+#modes>button:nth-child(-n+5){flex-basis:auto}#modes>button:nth-child(n+6){flex-basis:40%}
+/* den valgte lyd på én linje */
+.lib{grid-template-columns:46px minmax(0,1fr) 46px}#kitnow{padding:0 34px 0 14px;position:relative;background:var(--deep);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 #45423e;text-transform:none;text-align:center;font-weight:600;transform:none;width:100%}
+#kitnow::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg)}#kitnow[aria-expanded=true]::after{transform:rotate(225deg);margin-top:-2px}
+.pick{display:grid;gap:12px}.pick .chips{margin-bottom:-6px!important}.aunm{margin:0;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tpanel .cols{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}#tpanel .hnav{display:grid;grid-template-columns:46px minmax(0,1fr) 46px auto;gap:8px}#tpanel .hnav>span{text-align:center}#tpanel .hnav>button:not(:last-child){padding:0}
+@media(max-width:599px){.qrow .seg>button{flex-basis:30%!important}}
+/* bredformat */
+#gfx2{display:none}
+@media(min-width:600px){#lcd{grid-template-columns:154px 236px minmax(0,1fr);gap:0 24px}#gfx2{display:block;grid-column:3;grid-row:1/3;width:100%;height:100%;min-height:188px;position:relative;contain:size}#msg{grid-column:1/3}#read{min-width:0}#modes>button{flex-basis:auto!important}}
+@media(min-width:680px) and (max-width:900px){.pad.fxp .n{font-size:12px}}
+@media(min-width:760px){#lcd{grid-template-columns:200px 292px minmax(0,1fr);gap:0 30px}#gfx{width:200px;height:180px}#bpmout,#bpmout svg{height:70px}}
+@media(min-width:680px){#work,#lvwork{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}#lvwork>div:last-child{margin-top:0}#col2 .fold:first-child{margin-top:0}#addt{margin:0;padding-inline:0}}
 </style>
 </head>
 <body data-tab="chop">
@@ -271,14 +295,16 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <input id="file" type="file" multiple accept="audio/*,.wav,.mp3,.zip" hidden></header>
 <section id="lcd" aria-label="Display"><canvas id="gfx" aria-hidden="true"></canvas>
 <div id="read"><button id="bpmout" aria-label="Tempo" title="Change the tempo">--</button><span class="u"><button id="bpml" tabindex="-1">BPM <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><span id="pname">Test beat</span></span><span id="now"></span><div id="lvl" aria-hidden="true"><i></i></div></div>
+<canvas id="gfx2" aria-hidden="true"></canvas>
 <p id="msg" role="status">Making a test beat …</p></section>
 
 <nav id="tabs" aria-label="Views"><button data-t="chop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 12V3M12 12l7.800 4.500M12 12l-7.800 4.500"/></svg>Chop</button><button data-t="seq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zM10 10h4v4h-4zM16 5h4v4h-4zM4 15h4v4H4z"/></svg>Sequence</button><button data-t="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8M17 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 19h16"/></svg>Song</button><button data-t="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900"/></svg>Live</button></nav>
 <section id="seq" class="tseq" aria-label="Sequence">
 <div class="chips" id="blocks"></div>
-<div class="row" id="bset"><input id="bname" type="text" maxlength="24" aria-label="Block name"><div id="sw" role="group" aria-label="Block color"></div><button id="dupb">Duplicate</button><button id="delb">Delete block</button></div>
+<section class="fold " data-fold="block"><button class="fh" aria-expanded="true"><b>Block</b><small></small></button><div class="fb"><div class="row" id="bset"><input id="bname" type="text" maxlength="24" aria-label="Block name"><div id="sw" role="group" aria-label="Block color"></div><button id="dupb">Duplicate</button><button id="delb">Delete block</button></div>
 <fieldset id="blenf"><legend>Block length</legend><div id="blen"></div></fieldset>
-<div class="row trans"><button id="rec" aria-pressed="false">Record</button><button id="playb" class="ply">Play block</button><button id="addsong">Add to song</button><button id="sundo" class="tic" disabled aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></button></div>
+</div></section>
+<div class="row trans"><button id="rec" aria-pressed="false">Record</button><button id="playb" class="ply">Play</button><button id="addsong">Add to song</button><button id="sundo" class="tic" disabled aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/></svg></button></div>
 <div id="ednav"><button data-eb="-1" aria-label="Previous bar">←</button><span id="edpos">Bar 1 of 1</span><button data-eb="1" aria-label="Next bar">→</button><button data-ez="-1" aria-label="Zoom out">−</button><button data-ez="1" aria-label="Zoom in">+</button></div>
 <div id="ed"><div id="edin"></div></div>
 <div class="row" id="evbar"></div>
@@ -289,54 +315,53 @@ dialog::backdrop{background:rgba(12,11,11,.72)}
 <input id="auf" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac" hidden><div class="row" id="addt" aria-label="Add a track"></div>
 <div id="tpanel"></div>
 <input id="kitf" type="file" multiple accept="audio/*,.wav,.mp3,.aif,.aiff,.zip" hidden>
-<h2>Export</h2>
-<div class="row"><button id="xmp3">Full song (MP3)</button><button id="xmix">Full song (WAV in a zip)</button><button id="xstems">One WAV per stem (zip)</button></div>
+<section class="fold " data-fold="export"><button class="fh" aria-expanded="true"><b>Export</b><small></small></button><div class="fb"><div class="row" id="xrow"><button id="xmp3">Full song (MP3)</button><button id="xmix">Full song (WAV in a zip)</button><button id="xstems">One WAV per stem (zip)</button></div>
+</div></section>
 </section>
 <section id="livesec" class="tlive" aria-label="Live">
 <div class="row tpb"><button id="lvrec" class="tic" aria-pressed="false" aria-label="Record effects"><i></i><b></b></button><button class="tic" data-go="0" aria-label="Go to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 5v14l-9.4-7z"/></svg></button><button class="tic" data-go="-1" aria-label="One block back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14l-9-7zM21 5v14l-9-7z"/></svg></button><button id="lvplay" class="tic go" aria-label="Play"><svg class="ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ii" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><button class="tic" data-go="1" aria-label="One block forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg></button><button id="lvloop" class="tic" aria-pressed="true" aria-label="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h9.5V3l4.5 4-4.5 4V8H8a2 2 0 0 0-2 2v2H4v-3a3 3 0 0 1 3-3zM17 18H7.5v3L3 17l4.5-4v3H16a2 2 0 0 0 2-2v-2h2v3a3 3 0 0 1-3 3z"/></svg></button><button id="lvundo" class="tic" disabled aria-label="Undo last effect"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg></button></div>
 <canvas id="lvstrip" aria-label="Song overview. Tap to choose where to start."></canvas>
-<div id="lvwork"><div><div class="seg" id="fxbanks" style="margin-bottom:10px"></div><div id="fxpads"></div><fieldset id="lvqf"><legend>Quantize effects to the nearest</legend><div class="seg" id="lvq"></div></fieldset></div><div id="fxset"></div></div>
-<div class="row" style="margin-top:20px"><button id="lvedit">Edit effects in Song</button><button id="lvx">Export with effects (WAV in a zip)</button></div>
+<div id="lvwork"><div><div class="seg" id="fxbanks" style="margin-bottom:10px"></div><div id="fxpads"></div></div><div><section class="fold " data-fold="fxset"><button class="fh" aria-expanded="true"><b>Selected effect</b><small></small></button><div class="fb"><div id="fxset"></div></div></section><section class="fold " data-fold="lvrec"><button class="fh" aria-expanded="true"><b>Recording</b><small></small></button><div class="fb"><fieldset id="lvqf"><legend>Quantize effects to the nearest</legend><div class="seg" id="lvq"></div></fieldset><div class="row"><button id="lvedit">Edit effects in Song</button></div></div></section><section class="fold " data-fold="lvexp"><button class="fh" aria-expanded="true"><b>Export</b><small></small></button><div class="fb"><div class="row"><button id="lvx">Export with effects (WAV in a zip)</button></div></div></section></div></div>
 </section>
 
-<fieldset class="tchop" id="sfx"><legend>Sample effects</legend><div class="row" id="sfxl"></div><div id="sfxp"></div></fieldset>
-<section id="grid" class="tchop">
-<fieldset><legend>Chop the song into</legend>
+<section id="screen" class="tchop" aria-label="Waveform">
+<canvas id="wave" aria-label="Song waveform. Tap to select a chop."></canvas>
+</section>
+
+
+<section class="fold tchop" data-fold="chopinto"><button class="fh" aria-expanded="true"><b>Chop into</b><small></small></button><div class="fb"><section id="grid">
+<fieldset>
 <div id="modes"></div>
 <div id="extra">
 <div id="xcustom" hidden><label for="pattern">Bars per chop</label><input id="pattern" type="text" inputmode="text" placeholder="4 2 1 ½ ½"></div>
 <div id="xtrans" hidden><label for="src">Listen for hits in</label><select id="src"></select><label for="sens">Sensitivity</label><input id="sens" type="range" min="0" max="100"></div>
 </div></fieldset>
 </section>
-<section id="screen" class="tchop" aria-label="Waveform">
-<canvas id="wave" aria-label="Song waveform. Tap to select a chop."></canvas>
-</section>
-
-<fieldset class="tchop" id="fine"><legend>Fine-tune</legend><div id="ftw" class="seg"></div><div id="ftr"></div></fieldset>
-
+</div></section>
 <div id="work">
 <section id="padsec" aria-label="Pads"><div id="pads"></div><input id="padf" type="file" multiple accept="audio/*,.wav,.mp3" hidden>
 <div class="row bar"><div id="banks"></div></div>
 
-<div style="margin-top:14px" id="play"></div>
-<fieldset style="margin-top:12px"><legend>Quantize my hits to the nearest</legend><div id="quant"></div></fieldset>
-<div class="row" style="margin-top:12px"><button id="song" class="tchop ply">Play original</button><button id="choke" aria-pressed="true">Cut previous pad</button></div>
+<div class="row tchop" style="margin-top:14px"><button id="song" class="ply">Play original</button></div><section id="stemcut" class="tchop"><button data-sc>Chop a stem into these pads</button></section>
+<section class="fold " data-fold="playing"><button class="fh" aria-expanded="true"><b>Playing the pads</b><small></small></button><div class="fb"><div id="play"></div><fieldset><legend>Quantize my hits to the nearest</legend><div id="quant"></div></fieldset><div class="row"><button id="choke" aria-pressed="true">Cut previous pad</button></div></div></section>
 </section>
 
-<section id="side" aria-label="Selected pad">
+<div id="col2"><section class="fold " data-fold="side"><button class="fh" aria-expanded="true"><b>Selected pad</b><small></small></button><div class="fb"><section id="side" aria-label="Selected pad">
 <div class="row" id="head"><h2 id="ptitle">Pad 1</h2><input id="name" type="text" maxlength="24" placeholder="Name this chop" aria-label="Chop name">
 <div class="row" id="lenbox" hidden><button id="lm" aria-label="Shorter">−</button><span id="len"></span><button id="lp" aria-label="Longer">+</button></div></div>
 <p id="nopad">Tap a pad to choose its stems, volume and EQ.</p><div id="stems"></div><div id="eqbox"></div>
 <div class="row" style="margin-top:10px"><button id="all">All stems on</button><button id="copy">Use this mix on all pads</button></div>
 <p>On/off and volume apply to the selected pad only. EQ applies to the stem on every pad.</p>
 </section>
+</div></section><section class="fold tchop" data-fold="fine"><button class="fh" aria-expanded="true"><b>Fine-tune</b><small></small></button><div class="fb"><fieldset id="fine"><div id="ftw" class="seg"></div><div id="ftr"></div></fieldset>
+</div></section><section class="fold tchop" data-fold="sfx"><button class="fh" aria-expanded="true"><b>Sample effects</b><small></small></button><div class="fb"><fieldset id="sfx"><div class="row" id="sfxl"></div><div id="sfxp"></div></fieldset>
+</div></section></div>
 </div>
-<section id="stemcut" class="tchop"><button data-sc>Chop a stem into these pads</button></section>
 <dialog id="sdlg" aria-labelledby="sdt"><div class="dh"><h2 id="sdt">Chop a stem</h2><button id="scx">Close</button></div><div id="scb"></div><p class="hint" id="scsum" role="status"></p><button id="scgo" class="pri">Create pads</button></dialog>
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 30 Dec 2026, 03:18</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 30 Dec 2026, 03:52</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><label class="lb2" for="bpm">Tempo of the song</label><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><label class="lb2" for="fitn">Fit to:</label><div class="row"><input id="fitn" type="number" step="1" min="40" max="240" inputmode="decimal"><button id="fitgo" class="pri">Fit</button><button id="fitoff">Remove</button></div><p class="hint" id="fith" style="margin:10px 0 0"></p><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="ldlg" aria-labelledby="ldt"><div class="dh"><h2 id="ldt">My sounds</h2><button id="lclose">Close</button></div><div class="chips" id="lcat"></div><div id="llist"></div><p class="hint" id="lmsg" role="status"></p><div class="row"><button id="ladd">Add to my sounds</button><button id="lfile">Load files to pads</button></div><input id="libf" type="file" multiple accept="audio/*,.wav,.mp3,.aif,.aiff,.zip" hidden></dialog>
@@ -1156,7 +1181,7 @@ function record(i,v,q){
 function transport(){
   const rp=run?.kind==='pat',rs=run?.kind==='song';
   const rl=run?.kind==='live',rr=rp&&run.rec;$('rec').setAttribute('aria-pressed',!!rr);$('rec').textContent=rr?(ctx.currentTime<run.t0?'4':'Stop recording'):'Record';
-  $('playb').textContent=rp?'Stop':'Play block';$('playb').setAttribute('aria-pressed',rp);$('plays').setAttribute('aria-pressed',rs||rl);$('lvplay').setAttribute('aria-pressed',rs||rl);
+  $('playb').textContent=rp?'Stop':'Play';$('playb').setAttribute('aria-pressed',rp);$('plays').setAttribute('aria-pressed',rs||rl);$('lvplay').setAttribute('aria-pressed',rs||rl);
   $('lvrec').setAttribute('aria-pressed',!!(rl&&run.rec));$('lvrec').setAttribute('aria-label',rl&&run.rec?'Stop recording':'Record effects');$('lvrec').classList.toggle('cnt',!!(rl&&run.rec&&ctx.currentTime<run.t0));$('lvrec').lastChild.textContent='4';
   $('lvplay').disabled=$('lvrec').disabled=$('plays').disabled=!!prepping;loopBtns();
   for(const i of['plays','lvplay']){$(i).classList.toggle('wait',!!prepping);$(i).setAttribute('aria-label',prepping?'Getting ready':rs||rl?'Pause':`Play from bar ${Math.floor(startBeat()/4)+1}`)}for(const b of document.querySelectorAll('[data-go]'))b.disabled=!!prepping||!!(rl&&run.rec)||!plan().len;if(!rs&&!rl)mark_();
@@ -1201,7 +1226,7 @@ $('ed').addEventListener('scroll',edPos,{passive:true});$('ed').addEventListener
 $('ednav').onclick=e=>{const d=e.target.dataset,E=$('ed');edTouch=performance.now();
   if(d.eb)E.scrollTo({left:Math.max(0,(edCur()-1+ +d.eb)*edBarW()),behavior:'smooth'});
   if(d.ez){const at=E.scrollLeft/edW,w0=edW;for(let k=0;k<EZ.length;k++){const z=edZ+ +d.ez;if(z<0||z>=EZ.length)break;edZ=z;seqDraw();if(Math.abs(edW-w0)>.01)break}E.scrollLeft=at*edW;edPos()}};
-function allDraw(){seqDraw();songDraw();if(tab==='live')liveDraw();gfx();transport()}
+function allDraw(){foldSum();seqDraw();songDraw();if(tab==='live')liveDraw();gfx();transport()}
 const edit=f=>{mark();f();allDraw();save()};
 let tab='chop';
 function show(t){tab=t;document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('work').hidden=t==='song'||t==='live';fxWarm();allDraw();draw();gfx()}
@@ -1659,33 +1684,40 @@ const cxTxt=()=>`${S.bs.cx===50?'0: every note from your bass stem, and nothing 
 let cxRaf=0;const cxLive=()=>{if(!cxRaf)cxRaf=requestAnimationFrame(()=>{cxRaf=0;PL=null;cvDraw('bs');edTurn();const h=$('cxh');if(h)h.innerHTML=cxTxt()})}; // tegn sporet, mens der drejes
 function panel(){panel_();auZoom();l1Mark();edMark();slFix(TP.querySelector('.slist'))}
 function panel_(){
-  const h=[];
+  const h=[],TN={b1:'Blocks',b2:'Extra blocks',dr:'Drummer',bs:'Bass',fx:'Effects',au:'Audio'};
+  h.push(`<div class="row thd"><h2>${TN[trk]}</h2><button data-tog="mu.${trk}" aria-pressed="${!!S.mu[trk]}">${S.mu[trk]?'Muted':'Mute'}</button>${trk!=='b1'?`<button data-rm="${trk}">Remove track</button>`:''}</div>`);
   if(isB()){const l=laneOf();
-    h.push(`<div class="row" id="tbar">${selT>=0?`<button data-a="left" aria-label="Move earlier">←</button><button data-a="right" aria-label="Move later">→</button><button data-a="rep">Repeat</button>${laneArr(l)[selT]?'<button data-a="edit">Edit block</button>':''}<button data-a="del">Remove</button>`:'<span class="hint" style="margin:0">Tap a block to select it. Then drag it, repeat it or remove it.</span>'}</div>
-      <h2>Add a block</h2><div class="chips" id="addb">${S.pat.map(p=>chip(p,false,'data-id')).join('')}${l?'':'<button data-id="0" style="flex:none">Rest, 1 bar</button>'}</div>`);
-  }else if(trk==='dr'){const y=dy,t=TY[y],k=kit[y];
-    h.push(`<div class="cols">${sl('dr.orig','Original drums in the song',0,110)}</div>${S.dr.orig>30&&TY.some(t=>S.dr[t].on&&S.dr[t].qz>0&&S.dr[t].qg!=='g')?'<p class="hint" style="margin:0">Quantized hits can land beside the original ones and sound doubled. Turn down Original drums if you hear that.</p>':''}
-      <h2>Timing</h2><div class="seg">${TM.map(([v,n])=>`<button data-tm="${v}" aria-pressed="${tmNow()===v}">${n}</button>`).join('')}</div><p class="hint" style="margin:0">${TM.find(x=>x[0]===tmNow())?.[2]||'Each drum has its own setting below.'}</p>
-      <h2>Sounds</h2><div class="seg">${KN.map((n,i)=>`<button data-dy="${i}" aria-pressed="${i===y}">${n}</button>`).join('')}</div>
-      <div class="row"><button data-tog="dr.${t}.on" aria-pressed="${S.dr[t].on}">${S.dr[t].on?'On':'Off'}</button><button data-hear>Preview</button><button data-load>Add sounds</button>${LIB.some(x=>x.id===kitId(y))?'<button data-libdel>Remove sound</button>':''}</div>${libPick()}${LIB.length?'':'<p class="hint" style="margin:0">Add your own drum sounds: pick many files at once, or a zip with a whole folder.</p>'}
-      <div class="qrow">${sl(`dr.${t}.qz`,`Quantize ${KN[y].toLowerCase()}`,0,100,'q')}${seg(`dr.${t}.qg`,[[.5,'1/8'],[1/3,'1/8 T'],[.25,'1/16'],[1/6,'1/16 T'],[.125,'1/32'],['g','Groove']])}</div>
-      <div class="cols">${sl(`dr.${t}.vol`,'Volume',0,110)}${sl(`dr.${t}.sens`,'Hits: fewer to more',0,100)}
-      ${y===0?`${S.dr.kick.ghost?sl('dr.kick.lvl','Ghost kick velocity',5,100,'%')+sl('dr.kick.len','Ghost kick length',20,100,'%'):''}`:''}${y===1?sl('dr.snare.late','Timing',-40,40,'ms'):''}${y>1?sl('dr.hat.acc','Accents',0,100,'%')+sl('dr.hat.hum','Human variation',0,100,'%'):''}</div>
-      ${y===0?`<div class="row"><button data-tog="dr.kick.ghost" aria-pressed="${S.dr.kick.ghost}">Ghost kicks</button>${S.dr.kick.ghost?`<span class="hint" style="margin:0">Softens kicks that come right before another kick, within:</span>`:''}</div>${S.dr.kick.ghost?seg('dr.kick.win',[[.25,'1/16'],[.5,'1/8']]):''}`:''}
-      ${y>1?seg('dr.hat.feel',[['real','Drummer'],['off','Offbeat'],['even','Even'],['song','As song']]):''}`);
-    h.push(editor());
+    h.push(`<div class="row" id="tbar">${selT>=0?`<button data-a="left" aria-label="Move earlier">←</button><button data-a="right" aria-label="Move later">→</button><button data-a="rep">Repeat</button>${laneArr(l)[selT]?'<button data-a="edit">Edit block</button>':''}<button data-a="del">Remove</button>`:'<span class="hint" style="margin:0">Tap a block to select it. Then drag it, repeat it or remove it.</span>'}</div><div class="folds">${fold('addb','Add a block','',`<div class="chips" id="addb">${S.pat.map(p=>chip(p,false,'data-id')).join('')}${l?'':'<button data-id="0" style="flex:none">Rest, 1 bar</button>'}</div>`)}</div>`);
+  }else if(trk==='dr'){const y=dy,t=TY[y],k=kit[y],who=()=>`<div class="seg">${KN.map((n,i)=>`<button data-dy="${i}" aria-pressed="${i===y}">${n}</button>`).join('')}</div>`,tm=TM.find(x=>x[0]===tmNow());
+    h.push(editor(),'<div class="folds">',
+      fold('sounds','Sounds','',`${who()}${libPick()}
+        <div class="row"><button data-tog="dr.${t}.on" aria-pressed="${S.dr[t].on}">${S.dr[t].on?'On':'Off'}</button><button data-hear>Preview</button><button data-load>Add sounds</button>${LIB.some(x=>x.id===kitId(y))?'<button data-libdel>Remove sound</button>':''}</div>
+        <div class="cols">${sl(`dr.${t}.vol`,'Volume',0,110)}${sl(`dr.${t}.sens`,'Hits: fewer to more',0,100)}${y===0&&S.dr.kick.ghost?sl('dr.kick.lvl','Ghost kick velocity',5,100,'%')+sl('dr.kick.len','Ghost kick length',20,100,'%'):''}${y>1?sl('dr.hat.acc','Accents',0,100,'%')+sl('dr.hat.hum','Human variation',0,100,'%'):''}</div>
+        ${y===0?`<div class="row"><button data-tog="dr.kick.ghost" aria-pressed="${S.dr.kick.ghost}">Ghost kicks</button>${S.dr.kick.ghost?`<span class="hint" style="margin:0;flex:1 1 180px">Softens kicks that come right before another kick, within:</span>`:''}</div>${S.dr.kick.ghost?seg('dr.kick.win',[[.25,'1/16'],[.5,'1/8']]):''}`:''}
+        ${y>1?`<div><label>Pattern</label>${seg('dr.hat.feel',[['real','Drummer'],['off','Offbeat'],['even','Even'],['song','As song']])}</div>`:''}`),
+      fold('timing','Timing',tm?.[1]||'Mixed',`<div class="seg">${TM.map(([v,n])=>`<button data-tm="${v}" aria-pressed="${tmNow()===v}">${n}</button>`).join('')}</div><p class="hint" style="margin:0">${tm?.[2]||'Each drum has its own setting below.'}</p>
+        <div><label>One drum at a time</label>${who()}</div><div class="qrow">${sl(`dr.${t}.qz`,`Quantize ${KN[y].toLowerCase()}`,0,100,'q')}${seg(`dr.${t}.qg`,[[.5,'1/8'],[1/3,'1/8 T'],[.25,'1/16'],[1/6,'1/16 T'],[.125,'1/32'],['g','Groove']])}</div>${y===1?`<div class="cols">${sl('dr.snare.late','Move the snare',-40,40,'ms')}</div>`:''}`),
+      fold('dmix','Original drums',S.dr.orig+'',`<div class="cols">${sl('dr.orig','Original drums in the song',0,110)}</div>${S.dr.orig>30&&TY.some(t=>S.dr[t].on&&S.dr[t].qz>0&&S.dr[t].qg!=='g')?'<p class="hint" style="margin:0">Quantized hits can land beside the original ones and sound doubled. Turn down Original drums if you hear that.</p>':''}`),'</div>');
   }else if(trk==='fx')h.push(fxPanel());else if(trk==='au')h.push(auPanel());else{
-    const own=bassNow().id==='wav';
-    h.push(`<h2>Complexity</h2><div id="cxr">${sl('bs.cx','Simple to busy',0,100,'cx')}<p class="hint" id="cxh">${cxTxt()}</p></div>`);
-    h.push(`<div class="row"><button data-hear>Preview</button><button data-load>Add sounds</button>${own&&LIB.some(x=>x.id===bassId())?'<button data-libdel>Remove sound</button>':''}</div>${bassPick()}${own?`<div class="row"><span class="hint" style="margin:0">Sample note: ${note(bassWav.m+S.bs.root)}</span><button data-root="-1" aria-label="Sample note down">−</button><button data-root="1" aria-label="Sample note up">+</button></div>`:LIB.some(x=>x.kind==='bass')?'':'<p class="hint" style="margin:0">Add your own bass sounds: single notes work best. Pick many files at once, or a zip with a whole folder.</p>'}
-      <h2>Timing</h2>${seg('bs.lk',BM.map(x=>x.slice(0,2)))}<p class="hint" style="margin:0">${BM.find(x=>x[0]===S.bs.lk)?.[2]||''}${S.bs.lk!=='play'&&plan().lag>.004?` Your bass stem is ${Math.round(plan().lag*1000)} ms late, and that is taken out.`:''}</p><div class="cols">${sl('bs.nu','Move the whole bass',-60,60,'ms')}</div>${S.bs.lk==='play'?'':`<div class="row"><button data-tog="bs.one" aria-pressed="${S.bs.one}">Start on the one: ${S.bs.one?'on':'off'}</button><span class="hint" style="margin:0;flex:1 1 200px">Pulls the first note of a bar to beat 1 when it sits close to it.</span></div>`}
-      <div class="row"><button data-tog="bs.nat" aria-pressed="${S.bs.nat}">Natural: ${S.bs.nat?'on':'off'}</button><span class="hint" style="margin:0;flex:1 1 200px">${S.bs.nat?'Each note gets its own velocity, brightness, attack and length, shaped after the original bass.':'Every note plays the same way.'}</span></div>
-      <div class="cols">${sl('bs.vol','Volume',0,110)}${own?'':sl('bs.tone','Tone: deep to bright',0,100)}${sl('bs.orig','Original bass in the song',0,110)}</div>${S.bs.grace?`<div class="cols">${sl('bs.gr','How many grace notes',5,100,'%')}</div>`:''}<div class="row"><button data-tog="bs.grace" aria-pressed="${S.bs.grace}">Grace notes: ${S.bs.grace?'on':'off'}</button><span class="hint" style="margin:0;flex:1 1 200px">Short notes that slide into the main ones.</span></div>${seg('bs.oct',[[-1,'Octave down'],[0,'As song'],[1,'Octave up']])}`);h.push(editor());
+    const own=bassNow().id==='wav',tg=(k,n,t)=>`<div class="row"><button data-tog="bs.${k}" aria-pressed="${S.bs[k]}">${n}: ${S.bs[k]?'on':'off'}</button><span class="hint" style="margin:0;flex:1 1 180px">${t}</span></div>`;
+    h.push(editor(),'<div class="folds">',
+      fold('bsound','Sound','',`${bassPick()}<div class="row"><button data-hear>Preview</button><button data-load>Add sounds</button>${own&&LIB.some(x=>x.id===bassId())?'<button data-libdel>Remove sound</button>':''}</div>${own?`<div class="row"><span class="hint" style="margin:0">Sample note: ${note(bassWav.m+S.bs.root)}</span><button data-root="-1" aria-label="Sample note down">−</button><button data-root="1" aria-label="Sample note up">+</button></div>`:''}
+        <div class="cols">${sl('bs.vol','Volume',0,110)}${own?'':sl('bs.tone','Tone: deep to bright',0,100)}</div>${seg('bs.oct',[[-1,'Octave down'],[0,'As song'],[1,'Octave up']])}`),
+      fold('bplay','Complexity and feel',FM.cx(S.bs.cx),`<div id="cxr">${sl('bs.cx','Simple to busy',0,100,'cx')}<p class="hint" id="cxh">${cxTxt()}</p></div>${tg('nat','Natural',S.bs.nat?'Each note gets its own velocity, brightness, attack and length, shaped after the original bass.':'Every note plays the same way.')}${tg('grace','Grace notes','Short notes that slide into the main ones.')}${S.bs.grace?`<div class="cols">${sl('bs.gr','How many grace notes',5,100,'%')}</div>`:''}`),
+      fold('btime','Timing',BM.find(x=>x[0]===S.bs.lk)?.[1]||'',`${seg('bs.lk',BM.map(x=>x.slice(0,2)))}<p class="hint" style="margin:0">${BM.find(x=>x[0]===S.bs.lk)?.[2]||''}${S.bs.lk!=='play'&&plan().lag>.004?` Your bass stem is ${Math.round(plan().lag*1000)} ms late, and that is taken out.`:''}</p>${S.bs.lk==='play'?'':tg('one','Start on the one','Pulls the first note of a bar to beat 1 when it sits close to it.')}<div class="cols">${sl('bs.nu','Move the whole bass',-60,60,'ms')}</div>`),
+      fold('bmix','Original bass',S.bs.orig+'',`<div class="cols">${sl('bs.orig','Original bass in the song',0,110)}</div>`),'</div>');
   }
-  h.unshift(`<div class="row"><button data-tog="mu.${trk}" aria-pressed="${!!S.mu[trk]}">${S.mu[trk]?'Muted':'Mute'}</button>${trk!=='b1'?`<button data-rm="${trk}">Remove track</button>`:''}</div>`);
   const sx=$('fxjump')?.scrollLeft;$('tpanel').innerHTML=h.join('');if(sx&&$('fxjump'))$('fxjump').scrollLeft=sx;
 }
 let edAll=false,selRow=null;const inBar=y=>plan().D.filter(x=>x.y===y&&x.T>=edBar*4-.06&&x.T<edBar*4+3.94);
+const FALL=location.protocol==='file:'&&!/fold/.test(location.search),FDEF={sounds:1,bsound:1,addb:1,aupos:1,aufine:1,fxed:1,side:1,fxset:1};let FST={},pickO=FALL;try{FST=JSON.parse(localStorage.getItem('stempeecee-folds'))||{}}catch(e){}
+const fOpen=k=>FALL||!!(FST[k]??FDEF[k]),fold=(k,t,sum,body)=>`<section class="fold" data-fold="${k}"><button class="fh" aria-expanded="${fOpen(k)}"><b>${t}</b><small>${sum}</small></button><div class="fb" ${fOpen(k)?'':'hidden'}>${body}</div></section>`;
+document.addEventListener('click',e=>{const h=e.target.closest?.('.fh');if(!h)return;const o=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',o);h.nextElementSibling.hidden=!o;FST[h.parentNode.dataset.fold]=o?1:0;try{localStorage.setItem('stempeecee-folds',JSON.stringify(FST))}catch(e){}if(o){auZoom();slFix(TP.querySelector('.slist'))}});
+const FSUM={chopinto:()=>S.mode==='custom'?S.lens.map(nice).join(' ')+' bars':MODES.find(m=>m[0]===S.mode)?.[1],playing:()=>`${{once:'One shot',loop:'Loop',hold:'Hold'}[S.play]}, ${$('quant').querySelector('[aria-pressed=true]')?.textContent||''}`,side:()=>picked?`Pad ${sel%16+1}`+(SL(sel)?`: ${label(sel)}`:''):'None',fine:()=>picked?`Pad ${sel%16+1}`:'All chops',
+  sfx:()=>S.sfx.filter(x=>x.on).map(x=>SFX[x.t].n).join(', ')||'None',block:()=>`${cur().name}, ${cur().bars} bar${cur().bars===1?'':'s'}`,export:()=>'MP3, WAV, stems',fxset:()=>`${pn(fxSel)}: ${fxOf(fxSel).n}`,lvrec:()=>'Quantize '+($('lvq').querySelector('[aria-pressed=true]')?.textContent||''),lvexp:()=>'WAV'};
+let fsQ=0;const foldSum=()=>{if(!fsQ)fsQ=requestAnimationFrame(()=>{fsQ=0;for(const k in FSUM){const h=document.querySelector(`[data-fold="${k}"]>.fh`);if(!h)continue;let t='';try{t=FSUM[k]()}catch(e){}if(h.lastChild.textContent!==t)h.lastChild.textContent=t}})};
+for(const f of document.querySelectorAll('.fold')){const o=fOpen(f.dataset.fold);f.firstChild.setAttribute('aria-expanded',o);f.lastChild.hidden=!o}
+for(const n of['click','change','pointerup'])document.addEventListener(n,()=>{foldSum();setTimeout(foldSum,250)});
 const BH=c=>`<div class="bhead ${c}">${c?'':'<span></span>'}<div><b>1</b><b>2</b><b>3</b><b>4</b></div></div>`;
 const bRange=q=>{const ms=q.map(x=>x.m);if(!ms.length){const m=Math.round(pct((AN.bs||[]).map(n=>n.m),.5)||36);return[m-4,m+6]}const lo=Math.floor(Math.min(...ms)+.5),hi=Math.ceil(Math.max(...ms)-.5);return[lo-(hi-lo<8?2:0),Math.max(hi,lo+5)+(hi-lo<8?1:0)]};
 let edStep=.25,edFol=true,edC=null;try{edStep=+localStorage.getItem('stempeecee-step')||.25}catch(e){}
@@ -1719,10 +1751,9 @@ function editor(){
   const P=plan(),n=P.len/4,g=edGrid();
   const x=selHit&&(trk==='dr'?P.D:P.B).find(x=>x.uid===selHit),mine=x&&(x.e||(trk==='dr'?S.dr.v[x.h.id]!=null:S.bs.fix[x.h.id]));
   return`<div class="row hnav"><button data-bar="-1" ${edBar?'':'disabled'} aria-label="Previous bar">←</button><span id="edb">Bar ${n?edBar+1:0} of ${n}</span><button data-bar="1" ${edBar<n-1?'':'disabled'} aria-label="Next bar">→</button><button data-fol aria-pressed="${edFol}">Follow</button></div><div id="hed">${g}</div>
-    <div class="row hnav" id="mvr"><button data-mv="-1" ${x?'':'disabled'} aria-label="Move earlier">←</button><span>Move ${STEPS.find(q=>q[0]===edStep)?.[1]||edStep} beat</span><button data-mv="1" ${x?'':'disabled'} aria-label="Move later">→</button></div>
-    <div class="seg" role="group" aria-label="Step size in beats">${STEPS.map(([v,t])=>`<button data-st="${v}" aria-pressed="${v===edStep}">${t}</button>`).join('')}</div>
     <div class="row" id="hbar">${trk==='dr'&&selRow!=null&&inBar(selRow).length?(l=>`<label class="sl wide" style="flex:1 1 200px"><span>Velocity of ${l.length===1?'this hit':`all ${l.length}`}</span><output>${Math.round(l.reduce((a,x)=>a+x.vel,0)/l.length*127)}</output><input type="range" id="hvr" min="4" max="127" value="${Math.round(l.reduce((a,x)=>a+x.vel,0)/l.length*127)}"></label><button data-rowdel>Delete ${l.length===1?'1 hit':`all ${l.length}`}</button><button data-rowno>Cancel</button>`)(inBar(selRow)):x?`<label class="sl wide" style="flex:1 1 200px"><span>Velocity</span><output>${Math.round(x.vel*127)}</output><input type="range" id="hv" min="4" max="127" value="${Math.round(x.vel*127)}"></label>${trk==='bs'?'<button data-hb="dn">− ½ tone</button><button data-hb="up">+ ½ tone</button>':''}<button data-hb="del">Delete</button>${mine?'<button data-hb="reset">Reset</button>':''}`
     :`<span class="hint" style="margin:0">${trk==='dr'?'Drag a hit up or down to set its velocity, or sideways to move it. Tap an empty spot to add a hit. Tap a name, like Kick, to select the whole row.':'Drag a note sideways to move it, or up and down to change its pitch. Tap it to select it. Tap an empty spot to add a note.'}</span>`}</div>
+    <div id="mvr"><span>Move by, in beats</span><button data-mv="-1" ${x?'':'disabled'} aria-label="Move earlier">←</button><div class="seg" role="group" aria-label="Step size in beats">${STEPS.map(([v,t])=>`<button data-st="${v}" aria-pressed="${v===edStep}">${t}</button>`).join('')}</div><button data-mv="1" ${x?'':'disabled'} aria-label="Move later">→</button></div>
     <div><div class="seg"><button data-ea="0" aria-pressed="${!edAll}">This spot</button><button data-ea="1" aria-pressed="${edAll}">Every repeat</button></div></div>`;
 }
 const spOf=()=>trk==='dr'?S.dr.sp:S.bs.sp,setE=(u,o)=>{const e=spOf().e;if(edAll){const k=allKey(u);e[k]={...e[k],...o};if(e[u])e[u]={...e[u],...o}}else e[u]={...e[u],...o};PL=null},setVel=(u,v)=>setE(u,{v});
@@ -2168,10 +2199,7 @@ function auPanel(){
   if(!c)return h+`<p class="hint" style="margin:0">${S.au.length?'Tap a clip on the track to select it. Then drag it to move it.':'Add an acapella, a vocal or any other WAV or MP3. It starts where the marker is.'}</p>`;
   if(!b)return h+'<p class="hint" style="margin:0">This file is missing on this device. Delete it and add it again.</p>';
   const k=auK(c),pc=Math.abs((1/k-1)*100);
-  h+=`<h2>${esc(c.name)}</h2><div class="row hnav"><button data-aum="-1" aria-label="Move earlier">←</button><span>Bar ${Math.floor(c.t/4+1e-6)+1}, beat ${rnd(mod(c.t,4)+1)}</span><button data-aum="1" aria-label="Move later">→</button><button data-aux="go">Marker here</button></div><div class="seg" role="group" aria-label="Move by">${[[4,'1 bar'],[1,'1 beat'],[.25,'1/4'],[.0625,'1/16']].map(([v,t])=>`<button data-aus="${v}" aria-pressed="${auStep===v}">${t}</button>`).join('')}</div>
-   <h2>Tempo</h2><div class="row"><label class="aub">Original BPM <input id="aubpm" type="text" inputmode="decimal" value="${fmt(c.bpm)}"></label><button data-aub="-1" aria-label="Original BPM down">−</button><button data-aub="1" aria-label="Original BPM up">+</button><button data-aux="fit" aria-pressed="${c.fit}">Stretch to the beat</button></div><p class="hint" style="margin:0">${!c.fit?'Plays at its own speed.':k===1?`Same tempo as the beat, ${fmt(bpmP())} BPM. Nothing is stretched.`:`${fmt(c.bpm)} → ${fmt(bpmP())} BPM: ${pc.toFixed(1)}% ${k<1?'faster':'slower'}, same pitch.${auBuf(c)?'':' Stretching …'}${pc>12?' This is a big change, so you may hear it.':''}`}</p>
-   <h2>Fine-tune</h2><div class="seg"><button data-aua="start" aria-pressed="${auAdj==='start'}">Start</button><button data-aua="end" aria-pressed="${auAdj==='end'}">End</button></div><canvas id="auz" aria-label="Drag the sound under the line"></canvas><div class="aun">${[-100,-5,-1,1,5,100].map(v=>`<button data-aun="${v}">${v<0?'−':'+'} ${Math.abs(v)} ms</button>`).join('')}</div><p class="hint" style="margin:0">${auAdj==='start'?`Starts ${fmtS(c.off||0)} into the file. Drag the sound until the first word begins at the line.`:`Ends ${fmtS(b.duration-(c.cut||0))} into the file.`}</p>
-   <div class="cols"><label class="sl"><span>Volume</span><output>${c.v??80}</output>${KNOB('data-auv="1" step="1"',c.v??80,0,110)}</label></div>`;return h}
+  h+=`<p class="aunm">${esc(c.name)}</p><div class="row hnav"><button data-aum="-1" aria-label="Move earlier">←</button><span>Bar ${Math.floor(c.t/4+1e-6)+1}, beat ${rnd(mod(c.t,4)+1)}</span><button data-aum="1" aria-label="Move later">→</button><button data-aux="go">Marker here</button></div><div class="seg" role="group" aria-label="Move by">${[[4,'1 bar'],[1,'1 beat'],[.25,'1/4'],[.0625,'1/16']].map(([v,t])=>`<button data-aus="${v}" aria-pressed="${auStep===v}">${t}</button>`).join('')}</div><div class="folds">${fold('aufine','Fine-tune',auAdj==='start'?'Start':'End',`<div class="seg"><button data-aua="start" aria-pressed="${auAdj==='start'}">Start</button><button data-aua="end" aria-pressed="${auAdj==='end'}">End</button></div><canvas id="auz" aria-label="Drag the sound under the line"></canvas><div class="aun">${[-100,-5,-1,1,5,100].map(v=>`<button data-aun="${v}">${v<0?'−':'+'} ${Math.abs(v)} ms</button>`).join('')}</div><p class="hint" style="margin:0">${auAdj==='start'?`Starts ${fmtS(c.off||0)} into the file. Drag the sound until the first word begins at the line.`:`Ends ${fmtS(b.duration-(c.cut||0))} into the file.`}</p>`)}${fold('autempo','Tempo',c.fit?'Stretched to the beat':'Own speed',`<div class="row"><label class="aub">Original BPM <input id="aubpm" type="text" inputmode="decimal" value="${fmt(c.bpm)}"></label><button data-aub="-1" aria-label="Original BPM down">−</button><button data-aub="1" aria-label="Original BPM up">+</button><button data-aux="fit" aria-pressed="${c.fit}">Stretch to the beat</button></div><p class="hint" style="margin:0">${!c.fit?'Plays at its own speed.':k===1?`Same tempo as the beat, ${fmt(bpmP())} BPM. Nothing is stretched.`:`${fmt(c.bpm)} → ${fmt(bpmP())} BPM: ${pc.toFixed(1)}% ${k<1?'faster':'slower'}, same pitch.${auBuf(c)?'':' Stretching …'}${pc>12?' This is a big change, so you may hear it.':''}`}</p>`)}${fold('auvol','Volume',(c.v??80)+'',`<div class="cols"><label class="sl"><span>Volume</span><output>${c.v??80}</output>${KNOB('data-auv="1" step="1"',c.v??80,0,110)}</label></div>`)}</div>`;return h}
 let auStep=1;try{auStep=+localStorage.getItem('stempeecee-austep')||1}catch(e){}
 const songKey=()=>JSON.stringify([S.sfx,sfxSolo,S.bpm,S.fit,S.off,S.choke,S.song,S.song2,S.pat,S.pads,S.eq,S.tr,S.mu,S.dr,S.bs,S.au,auRdy,S.mode==='x',kit.map(k=>[k.name,k.flip]),Object.keys(UB).filter(k=>!UB[k].ref),bassWav?.name,!!AN.dr,!!AN.bs,sigA,ctx.sampleRate]);
 async function prep(){ // regn sangen ud, hvis noget er ændret siden sidst
@@ -2309,10 +2337,11 @@ function fxPads(){
   $('fxpads').innerHTML=[12,13,14,15,8,9,10,11,4,5,6,7,0,1,2,3].map(q=>{const i=fxBank*16+q,f=fxOf(i);return`<button class="pad fxp ${i===fxSel?'sel':''} ${fxHeld.has(i)||seqOn.has(i)?'on':''}" data-fx="${i}" style="--c:${LCOL[f.g]};--k:${LCOL[f.g]==='#4a4743'||f.g==='Fades and cuts'?'#ece5d6':'#23211f'}" aria-label="Pad ${pn(i)}, ${f.n}"><span class="t">${q+1}<i>${KEYS[q].slice(-1)}</i></span><span class="ic">${ico(padP(i).fx)}</span><span class="n">${f.n}</span></button>`}).join('');
 }
 const pv=(c,v)=>Array.isArray(c[2][0])?'':c[3]==='Hz'?`${v} Hz`:c[3]==='st'?(+v?`${v>0?'+':''}${v}`:'Off'):c[3]==='%'?`${v}%`:c[3]==='ms'?`${v} ms`:String(v);
-const fxCtl=(f,v,N)=>`${f.pre?`<div><label>Character</label><div class="seg">${f.pre.map(([t,q],n)=>`<button data-${N[0]}="${n}" aria-pressed="${Object.entries(q).every(([k,x])=>v[k]===x)}">${t}</button>`).join('')}</div></div>`:''}${f.c.filter(c=>Array.isArray(c[2][0])).map((c,n)=>Array.isArray(c[2][0])?`<div><label>${c[1]}</label><div class="seg">${c[2].map(([x,t])=>`<button data-${N[1]}="${c[0]}" data-v="${x}" aria-pressed="${v[c[0]]===x||Math.abs(v[c[0]]-x)<.001}">${t}</button>`).join('')}</div></div>`:'').join('')}${f.c.some(c=>!Array.isArray(c[2][0]))?`<div class="cols">${f.c.map((c,n)=>Array.isArray(c[2][0])?'':`<label class="sl"><span>${c[1]}</span><output>${pv(c,v[c[0]])}</output>${KNOB(`id="${N[3]}${c[0]}" data-${N[2]}="${n}" step="${c[2][2]||1}"`,v[c[0]],c[2][0],c[2][1])}</label>`).join('')}</div>`:''}`;
+const segW=o=>{const n=o.length,l=o.reduce((a,x)=>a+x[1].length+3,0);return l<=44?'':n>4?'g3':n===4||l>54?'g2':''};
+const fxCtl=(f,v,N)=>`${f.pre?`<div><label>Character</label><div class="seg">${f.pre.map(([t,q],n)=>`<button data-${N[0]}="${n}" aria-pressed="${Object.entries(q).every(([k,x])=>v[k]===x)}">${t}</button>`).join('')}</div></div>`:''}${f.c.filter(c=>Array.isArray(c[2][0])).map((c,n)=>Array.isArray(c[2][0])?`<div><label>${c[1]}</label><div class="seg ${segW(c[2])}">${c[2].map(([x,t])=>`<button data-${N[1]}="${c[0]}" data-v="${x}" aria-pressed="${v[c[0]]===x||Math.abs(v[c[0]]-x)<.001}">${t}</button>`).join('')}</div></div>`:'').join('')}${f.c.some(c=>!Array.isArray(c[2][0]))?`<div class="cols">${f.c.map((c,n)=>Array.isArray(c[2][0])?'':`<label class="sl"><span>${c[1]}</span><output>${pv(c,v[c[0]])}</output>${KNOB(`id="${N[3]}${c[0]}" data-${N[2]}="${n}" step="${c[2][2]||1}"`,v[c[0]],c[2][0],c[2][1])}</label>`).join('')}</div>`:''}`;
 function fxSet(){
   const i=fxSel,f=fxOf(i),v=parOf(i),gs=[...new Set(Object.values(FX).filter(x=>!x.old).map(x=>x.g))];
-  $('fxset').innerHTML=`<h2>Pad ${pn(i)}</h2><select id="fxsel" aria-label="Effect">${gs.map(g=>`<optgroup label="${g}">${Object.entries(FX).filter(([k,x])=>x.g===g&&(!x.old||k===padP(i).fx)).map(([k,x])=>`<option value="${k}" ${k===padP(i).fx?'selected':''}>${x.n}</option>`).join('')}</optgroup>`).join('')}</select>
+  $('fxset').innerHTML=`<select id="fxsel" aria-label="Effect">${gs.map(g=>`<optgroup label="${g}">${Object.entries(FX).filter(([k,x])=>x.g===g&&(!x.old||k===padP(i).fx)).map(([k,x])=>`<option value="${k}" ${k===padP(i).fx?'selected':''}>${x.n}</option>`).join('')}</optgroup>`).join('')}</select>
     <p class="hint" style="margin:0">${f.d}</p>${fxCtl(f,v,['pre','fp','fr','fr-'])}
     <div><label>When you press</label><div class="seg"><button data-hold="1" aria-pressed="${padP(i).hold}">Hold to play</button><button data-hold="0" aria-pressed="${!padP(i).hold}">Tap on, tap off</button></div></div>`;
 }
@@ -2356,18 +2385,10 @@ function fxGrid(){
 }
 function fxPanel(){
   const n=plan().len/4,e=fxEv&&S.live.ev.includes(fxEv)?fxEv:fxEv=null,a=pgOf(edBar),used=fxRows(),l=S.live.ev.map((v,j)=>[v,j]).sort((x,y)=>x[0].t-y[0].t),bt=v=>{const b=mod(v.t,4)+1;return`bar ${Math.floor(v.t/4)+1}${b>1.001?`, beat ${Math.round(b*100)/100}`:''}`};
-  return`<div class="row"><select id="fxlane" aria-label="Add an effect"><option value="">Add an effect …</option>${S.live.pads.map((p,i)=>used.has(i)?'':`<option value="${i}">${pn(i)}: ${fxOf(i).n}</option>`).join('')}</select><button data-golive>Play in Live</button>${l.length?'<button data-fxclear>Clear all</button>':''}</div>
-  ${l.length?`<div class="chips" id="fxjump" aria-label="Effects in the song">${l.map(([v,j])=>`<button data-fj="${j}" class="${v===e?'on':''}" style="--c:${fxCol(v.p)}">${fxOf(v.p).n}<small>${bt(v)}</small></button>`).join('')}</div>`:''}
-  <div class="row hnav"><button data-bar="-${fxV}" ${a>0?'':'disabled'} aria-label="Previous bar">←</button><span id="edb">${edLbl()}</span><button data-bar="${fxV}" ${a+fxV<n?'':'disabled'} aria-label="Next bar">→</button><button data-fol aria-pressed="${edFol}">Follow</button></div>
-  <div class="seg" role="group" aria-label="Bars in view">${[1,2,4,8].map(v=>`<button data-fv="${v}" data-st aria-pressed="${v===fxV}">${v} bar${v>1?'s':''}</button>`).join('')}</div>
-  <div id="hed">${fxGrid()}</div>
-  <div class="row" id="fxbar">${e?`<span class="hint" style="margin:0;flex:1 0 100%">${fxOf(e.p).n}, ${bt(e)}, ${Math.round(e.d*100)/100} beat${e.d===1?'':'s'} long</span><button data-fa="short">Shorter</button><button data-fa="long">Longer</button><button data-fa="dup">Duplicate</button><button data-fa="del">Delete</button>`:'<span class="hint" style="margin:0">Tap an effect to select it. Drag it to move it, or drag its right edge to change the length. Tap an empty spot to add one.</span>'}</div>
-  <div class="row hnav" id="mvr"><button data-mv="-1" ${e?'':'disabled'} aria-label="Move earlier">←</button><span>Move ${STEPS.find(q=>q[0]===edStep)?.[1]||edStep} beat</span><button data-mv="1" ${e?'':'disabled'} aria-label="Move later">→</button></div>
-  <div class="seg" role="group" aria-label="Step size in beats">${STEPS.map(([v,t])=>`<button data-st="${v}" aria-pressed="${v===edStep}">${t}</button>`).join('')}</div>
-  ${e?fxEd(e):''}`;
+  return`<div class="row hnav"><button data-bar="-${fxV}" ${a>0?'':'disabled'} aria-label="Previous bar">←</button><span id="edb">${edLbl()}</span><button data-bar="${fxV}" ${a+fxV<n?'':'disabled'} aria-label="Next bar">→</button><button data-fol aria-pressed="${edFol}">Follow</button></div><div id="hed">${fxGrid()}</div><div class="seg" role="group" aria-label="Bars in view">${[1,2,4,8].map(v=>`<button data-fv="${v}" data-st aria-pressed="${v===fxV}">${v} bar${v>1?'s':''}</button>`).join('')}</div><div class="row" id="fxbar">${e?`<span class="hint" style="margin:0;flex:1 0 100%">${fxOf(e.p).n}, ${bt(e)}, ${Math.round(e.d*100)/100} beat${e.d===1?'':'s'} long</span><button data-fa="short">Shorter</button><button data-fa="long">Longer</button><button data-fa="dup">Duplicate</button><button data-fa="del">Delete</button>`:'<span class="hint" style="margin:0">Tap an effect to select it. Drag it to move it, or drag its right edge to change the length. Tap an empty spot to add one.</span>'}</div><div id="mvr"><span>Move by, in beats</span><button data-mv="-1" ${e?'':'disabled'} aria-label="Move earlier">←</button><div class="seg" role="group" aria-label="Step size in beats">${STEPS.map(([v,t])=>`<button data-st="${v}" aria-pressed="${v===edStep}">${t}</button>`).join('')}</div><button data-mv="1" ${e?'':'disabled'} aria-label="Move later">→</button></div><div class="row"><select id="fxlane" aria-label="Add an effect"><option value="">Add an effect …</option>${S.live.pads.map((p,i)=>used.has(i)?'':`<option value="${i}">${pn(i)}: ${fxOf(i).n}</option>`).join('')}</select><button data-golive>Play in Live</button></div><div class="folds">${e?fxEd(e):''}${l.length?fold('fxlist','All effects in the song',l.length+'',`${l.length?`<div class="chips" id="fxjump" aria-label="Effects in the song">${l.map(([v,j])=>`<button data-fj="${j}" class="${v===e?'on':''}" style="--c:${fxCol(v.p)}">${fxOf(v.p).n}<small>${bt(v)}</small></button>`).join('')}</div>`:''}<div class="row"><button data-fxclear>Clear all</button></div>`):''}</div>`;
 }
 let fxAll=false;
-function fxEd(e){const f=fxOf(e.p);return`<div id="fxed"><h2>${f.n} settings</h2><div class="seg" role="group" aria-label="What the settings change"><button data-xs="0" aria-pressed="${!fxAll}">This one</button><button data-xs="1" aria-pressed="${fxAll}">Every ${f.n}</button></div>${fxCtl(f,fxAll?parOf(e.p):parE(e),['xq','xp','xr','xr-'])}${!fxAll&&ownE(e)?`<div class="row"><button data-fa="own">Same as the other ones</button></div>`:''}</div>`}
+function fxEd(e){const f=fxOf(e.p);return fold('fxed',`${f.n} settings`,'',`<div id="fxed"><div class="seg" role="group" aria-label="What the settings change"><button data-xs="0" aria-pressed="${!fxAll}">This one</button><button data-xs="1" aria-pressed="${fxAll}">Every ${f.n}</button></div>${fxCtl(f,fxAll?parOf(e.p):parE(e),['xq','xp','xr','xr-'])}${!fxAll&&ownE(e)?`<div class="row"><button data-fa="own">Same as the other ones</button></div>`:''}</div>`)}
 function evSet(o){ // skriv på den ene effekt, eller på padden og dermed alle
   const e=fxEv,q=padP(e.p);if(!fxAll){e.o={...(e.f===q.fx?e.o:{}),...o};e.f=q.fx;return}
   q.p={...q.p,...o};for(const v of S.live.ev)if(v.p===e.p&&v.o){for(const k in o)delete v.o[k];if(!Object.keys(v.o).length){delete v.o;delete v.f}}}
@@ -2433,6 +2454,43 @@ function info(){
   else t=run&&run.kind!=='pat'?(b<0?'Get ready':n&&(S.loop||run.last==null||b<(run.last+1)*n*4)?at(SP(b)):'End'):n&&pos?(pos%1?`Bar ${Math.floor(pos)+1}, beat ${pos%1*4+1}`:`Bar ${pos+1} of ${n}`):n?`${n} bars, ${$('slen').textContent.split(', ')[1]||''}`:'Empty song';
   if(t!==infoT)$('now').textContent=infoT=t;
 }
+let VU=null;const vuV=[0,0],spV=new Float32Array(32),miniC=new Map();
+function meters(){ // venstre og højre hver for sig, og lydens bånd
+  if(VU?.c!==ctx){const x=ctx.createChannelSplitter(2),a=[0,1].map(i=>{const n=ctx.createAnalyser();n.fftSize=1024;x.connect(n,i);return n}),f=ctx.createAnalyser();f.fftSize=2048;f.smoothingTimeConstant=.72;lim.connect(x);lim.connect(f);VU={c:ctx,a,f,t:new Float32Array(1024),q:new Uint8Array(1024)}}
+  return VU}
+function mini(i){ // et lille billede af lyden på et pad
+  const s=SL(i);if(!s)return null;if(i>=U0)return uOf(key(i))?.pk||null;const id=s.a.toFixed(3)+'|'+s.b.toFixed(3)+'|'+sigA;let m=miniC.get(id);if(m||!peaks)return m||null;
+  m=[];const x0=s.a*ASR,sp=(s.b-s.a)*ASR/12;for(let k=0;k<12;k++){let v=0;const st=Math.max(1,Math.floor(sp/120));for(let j=Math.floor(x0+k*sp);j<x0+(k+1)*sp;j+=st)v=Math.max(v,Math.abs(peaks.x[j]||0));m.push(Math.min(1,v/peaks.mx))}
+  if(miniC.size>900)miniC.clear();miniC.set(id,m);return m}
+function gfx2(b){ // kun i bredformat, og kun til at kigge på
+  const c=$('gfx2'),r=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.lineCap='round';const live=!!(run||voices.length),now=ctx.currentTime,bx=(x,y,W,H,q,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,Math.max(.5,W),Math.max(.5,H),q);g.fill()};
+  if(tab==='song'){ // to VU-metre og hele sangen under dem
+    const M=live?meters():null,G=12,sh=Math.max(22,Math.min(40,h*.2)),H=h-sh-G,W=(w-G)/2;
+    for(let k=0;k<2;k++){let v=0;if(M){M.a[k].getFloatTimeDomainData(M.t);let e=0;for(const x of M.t)e+=x*x;v=Math.max(0,Math.min(1,(20*Math.log10(Math.sqrt(e/1024)+1e-5)+27)/22))}vuV[k]=live?vuV[k]+(v-vuV[k])*(v>vuV[k]?.3:.1):0;
+      const x=k*(W+G),cx=x+W/2,R=Math.min(W*.62,H*.86),cy=H*.16+R,A=u=>-Math.PI/2+(u-.5)*1.5,P=(u,q)=>[cx+Math.cos(A(u))*q,cy+Math.sin(A(u))*q];
+      bx(x,0,W,H,10,C2.w);g.save();g.beginPath();g.roundRect(x,0,W,H,10);g.clip();
+      g.lineCap='butt';g.lineWidth=3;g.strokeStyle='#4a4743';g.beginPath();g.arc(cx,cy,R,A(0),A(.72));g.stroke();g.lineWidth=6;g.strokeStyle=C2.t;g.beginPath();g.arc(cx,cy,R+1.5,A(.72),A(1));g.stroke();
+      for(let i=0;i<=20;i++){const u=i/20,big=i%5===0,[a1,b1]=P(u,R-(big?11:6)),[a2,b2]=P(u,R);g.lineWidth=big?2:1;g.strokeStyle=u>.71?C2.t:'#4a4743';g.beginPath();g.moveTo(a1,b1);g.lineTo(a2,b2);g.stroke()}
+      g.fillStyle='#6b675f';g.font=`700 ${Math.max(12,R*.17)}px "Familjen Grotesk",system-ui`;g.textAlign='center';g.fillText(k?'R':'L',cx,cy-R*.5);
+      const[nx,ny]=P(.02+vuV[k]*.96,R-3);g.lineCap='round';g.lineWidth=2.4;g.strokeStyle=C2.k;g.beginPath();g.moveTo(cx,cy);g.lineTo(nx,ny);g.stroke();g.restore();
+      const pr=Math.min(R*.2,H*.13);g.save();g.beginPath();g.roundRect(x,0,W,H,10);g.clip();g.fillStyle='#d3cab9';g.fillRect(x,H-pr*1.1,W,pr*1.1);g.fillStyle=C2.k;g.beginPath();g.arc(cx,H,pr*1.25,Math.PI,0);g.fill();g.restore()}
+    const n=plan().len/4,y=h-sh;bx(0,y,w,sh,6,'#242220');if(n){let t=0;const X=q=>q/n*w,ps=(run&&run.kind!=='pat'?mod(Math.max(b,0),n*4):startBeat())/4;for(const id of S.song){const p=byId(id),L=p?p.bars:1;if(p){const on=ps>=t&&ps<t+L;g.globalAlpha=on||!run?1:.5;bx(X(t)+1,y+3,X(L)-2,sh-6,4,COL[p.c]);g.globalAlpha=1}t+=L}bx(Math.min(w-3,X(ps)),y-3,3,sh+6,1.5,run?C2.t:C2.w)}
+  }else if(tab==='chop'){ // de 16 pads som små bølger
+    const ov=voices.find(v=>!v.k&&v.s<=now),ot=ov?ov.a+Math.max(0,now-ov.t)/ov.K:-1,G=6,W=(w-G*3)/4,H=(h-G*3)/4;for(let k=0;k<16;k++){const i=bank*16+k,x=(k%4)*(W+G),y=(3-(k>>2))*(H+G),m=mini(i),sl_=ov&&i<U0?SL(i):null,on=voices.some(v=>v.k===key(i)&&v.s<=now+.012)||!!sl_&&ot>=sl_.a&&ot<sl_.b,se=picked&&sel===i;bx(x,y,W,H,7,on?C2.t:m?'#2b2926':'#201e1c');if(!m)continue;
+      const n=m.length,st=(W-14)/n;for(let j=0;j<n;j++){const v=Math.max(2,m[j]*(H-10));bx(x+7+j*st,y+(H-v)/2,Math.max(1.5,st*.55),v,1,on?C2.k:se?C2.m:'#aaa294')}if(se&&!on){g.strokeStyle=C2.m;g.lineWidth=1.5;g.beginPath();g.roundRect(x+.75,y+.75,W-1.5,H-1.5,6.500);g.stroke()}}
+  }else if(tab==='seq'){ // trommemaskinens lamper: 16 trin af den bar, der spiller
+    const p=cur(),L=p.bars*4,play=run?.kind==='pat'&&b>=0,q=play?mod(b,L):0,a=play?Math.floor(q/4)*4:Math.min(L-4,Math.max(0,(edCur()-1)*4)),ks=[...new Set(p.ev.filter(e=>e.t<L).map(rid))].slice(0,6),R=Math.max(4,ks.length),cw=w/16,ch=(h-14)/R,d=cw*.74,D=Math.min(ch*.66,cw*2.2);
+    if(play){bx(Math.floor((q-a)*4)*cw,0,cw,h,5,'#33302c')}
+    for(let y=0;y<R;y++)for(let x=0;x<16;x++){const cx=(x+.5)*cw,cy=14+(y+.5)*ch;bx(cx-d/2,cy-D/2,d,D,3,x%4?'#2b2926':'#3b3834')}
+    for(const e of p.ev){const y=ks.indexOf(rid(e));if(y<0||e.t>=L)continue;let z=Math.min(L,e.t+(e.d??full(e)));if(S.choke)z=Math.min(z,nextIn(p,e,L));const t0=Math.max(e.t,a),t1=Math.min(z,a+4);if(t1<=t0)continue;const act=play&&q>=e.t&&q<z,cy=14+(y+.5)*ch,x0=(t0-a)*4*cw+cw/2,x1=Math.max(x0,(t1-a)*4*cw-cw/2),col=act?C2.t:COL[p.c];
+      g.globalAlpha=.38;bx(x0-d/2,cy-D*.14,x1-x0+d,D*.28,3,col);g.globalAlpha=1;if(e.t>=a-1e-6)bx(x0-d/2,cy-D/2,d,D,3,col)}
+    for(let x=0;x<16;x++)bx((x+.5)*cw-(x%4?1.5:2.5),x%4?4:3,x%4?3:5,x%4?3:5,3,play&&Math.floor((q-a)*4)===x?C2.t:x%4?'#4a4743':C2.w);
+  }else{ // Live: lydens bånd som søjler af lamper
+    const N=Math.max(12,Math.min(28,Math.floor(w/14))),K=Math.max(9,Math.min(16,Math.floor(h/12))),cw=w/N,ch=h/K,any=fxHeld.size>0||seqOn.size>0;let M=null;if(live){M=meters();M.f.getByteFrequencyData(M.q)}
+    for(let i=0;i<N;i++){let v=0;if(M){const f=u=>40*2**(u*8.3)/(ctx.sampleRate/2048),z0=Math.floor(f(i/N)),z1=Math.max(z0+1,Math.floor(f((i+1)/N)));for(let j=z0;j<z1&&j<1024;j++)v=Math.max(v,M.q[j]);v=Math.max(0,(v/255-.25)/.72)*(.86+.2*i/N)}spV[i]=live?Math.max(v,spV[i]*.88):0;const n=Math.round(spV[i]*K);
+      for(let k=0;k<K;k++)bx(i*cw+1.5,h-(k+1)*ch+1.5,cw-3,ch-3,2,k<n?(k>=K*.82||any?C2.t:k>=K*.6?C2.m:C2.w):k===0?'#4a4743':'#262421')}
+  }}
 function gfx(){ // hver side har sit eget billede af det, du arbejder med
   const c=$('gfx'),r=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w)return;
   if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
@@ -2464,6 +2522,7 @@ function gfx(){ // hver side har sit eget billede af det, du arbejder med
     const m=R*.52,on=run?.kind==='live';g.strokeStyle=any>=0?C2.t:C2.w;g.lineWidth=2;g.beginPath();for(let i=0;i<=120;i++){const v=on?mb[(i%120)*7]*R*.36*Math.sin(Math.PI*i/120)**.7:0,a=A(i/120);g.lineTo(cx+Math.cos(a)*(m+v),cy+Math.sin(a)*(m+v))}g.closePath();g.stroke();
     const k=padP(any>=0?any:fxSel).fx,s=R*.52;g.save();g.translate(cx-s/2,cy-s/2);g.scale(s/24,s/24);g.strokeStyle=any>=0?C2.t:C2.m;g.lineWidth=2;g.lineJoin='round';g.stroke(new Path2D(IC[k]));g.restore();
   }
+  gfx2(b);
   info();
 }
 
@@ -2552,7 +2611,7 @@ const normJ=s=>{const{cur:_,...o}=s;return JSON.stringify(o)},sigNow=()=>{sigA='
 const work=()=>S.song.length>0||S.pat.some(p=>p.ev.length)||Object.keys(S.pads).length>0,dirty=()=>PJ?normJ(S)!==savedJ:!!kept&&work();
 function badge(){const d=dirty(),n=PJ?.name||(kept?'Not saved':'Test beat');$('pname').textContent=n;$('pname').classList.toggle('dirty',d);$('pname').title=d?'Has changes that are not saved':''}
 const audKey=f=>f.map(x=>x.name+':'+(x.blob.size||0)).join('|');
-function guess(){let n=(kept?.files||[]).find(f=>/\.zip$/i.test(f.name))?.name||kept?.files?.[0]?.name||'My beat';n=n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').replace(/\b(stems?|\d{2,3}([.,]\d+)?\s*bpm)\b/gi,'').replace(/\s+/g,' ').trim();return(n||'My beat').slice(0,40)}
+function guess(){let n=(kept?.files||[]).find(f=>/\.zip$/i.test(f.name))?.name||kept?.files?.[0]?.name||'My beat';n=n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').replace(/\b(stems?|\d{2,3}([.,]\d+)?\s*bpm)\b/gi,'').replace(/[([]\s*[)\]]/g,' ').replace(/\s+/g,' ').trim();return(n||'My beat').slice(0,40)}
 const allProj=()=>idb('readonly',s=>s.getAll(IDBKeyRange.bound('proj:','proj;'))).then(l=>l.sort((a,b)=>b.when-a.when));
 const audOK=new Set();let lastQ=Promise.resolve(); // stems gemmes én gang; "sidst åbnet" er kun en lille henvisning og skrives i rækkefølge
 const putAud=async(files,k)=>{if(audOK.has(k))return;await idbPut({files},'aud:'+k);audOK.add(k)};
@@ -2799,7 +2858,7 @@ async function spPlay(w,id){
   if(my!==spT)return;const n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=b;g.gain.value=w==='kit'?.93*lv(S.dr[TY[y]].vol):w==='bass'?.95*lv(S.bs.vol):1;n.connect(g).connect(master);n.start(ctx.currentTime+.005);const o=spN={n,g};n.onended=()=>{g.disconnect();if(spN===o)spN=null}}
 function slTap(b){
   const l=b.parentNode,w=l.dataset.w,id=b.dataset.sd,k=l.dataset.k,cur=b.classList.contains('cur');
-  if(!cur&&SPV.k===k&&SPV.id===id){SPV={};spStop();if(w==='kit')pickKit(id);else if(w==='bass')pickBass(id);else padSnd(id);return}
+  if(!cur&&SPV.k===k&&SPV.id===id){SPV={};spStop();if(w!=='pad'&&!FALL){pickO=false;panel()}if(w==='kit')pickKit(id);else if(w==='bass')pickBass(id);else padSnd(id);return}
   SPV={k,id};for(const x of l.children){const v=x===b;x.classList.toggle('pv',v);x.lastChild.textContent=slTxt(x.classList.contains('cur'),v)}spPlay(w,id)}
 document.addEventListener('click',e=>{const b=e.target.closest?.('.slist button');if(b)slTap(b)});
 /* egne lyde på et pad */
@@ -2823,8 +2882,7 @@ function libPick(){
   const own=TY[y],cnt=k=>LIB.filter(x=>k==='other'?!KCAT.some(c=>c[0]===x.kind&&k!==c[0]):x.kind===k).length;if(libC.y!==y){const cx=LIB.find(x=>x.id===c);libC={y,k:cx&&KCAT.some(q=>q[0]===cx.kind)&&cnt(own)===0?cx.kind:own}}
   const cats=[...KCAT].sort((p,q)=>(q[0]===own)-(p[0]===own)).filter(([k])=>k===own||cnt(k)),l=libIn(libC.k),cur=LIB.find(x=>x.id===c);
   const rows=[['',`Built-in ${KN[y].toLowerCase()}`],...(c==='own'?[['own',k.name]]:[]),...(LIB.length?[...(cur&&!l.includes(cur)?[cur]:[]),...l]:[]).map(x=>[x.id,x.name])],now=c==='own'?k.name:cur?cur.name:rows[0][1];
-  if(LIB.length)return`<div class="chips" id="libcat">${cats.map(([k,t])=>`<button data-lc="${k}" aria-pressed="${k===libC.k}">${t} ${cnt(k)}</button>`).join('')}</div><div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><span id="kitnow">${esc(now.replace(AUD,''))}</span><button data-step="1" aria-label="Next sound">→</button></div>${slist('kit',rows,c)}${cur?`<label class="mvk">This sound is filed under <select id="kitkind" aria-label="File this sound under">${KCAT.map(([k,t])=>`<option value="${k}" ${k===cur.kind?'selected':''}>${t}</option>`).join('')}</select></label>`:''}`;
-  return`<div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><span id="kitnow">${esc(now.replace(AUD,''))}</span><button data-step="1" aria-label="Next sound">→</button></div>${c==='own'?slist('kit',rows,c):''}`;
+  return`<div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><button id="kitnow" data-pick aria-expanded="${pickO}" title="Show all sounds">${esc(now.replace(AUD,''))}</button><button data-step="1" aria-label="Next sound">→</button></div>${pickO?`<div class="pick">${LIB.length?`<div class="chips" id="libcat">${cats.map(([k,t])=>`<button data-lc="${k}" aria-pressed="${k===libC.k}">${t} ${cnt(k)}</button>`).join('')}</div>`:''}${LIB.length||c==='own'?slist('kit',rows,c):''}${LIB.length?'':'<p class="hint" style="margin:0">Add your own drum sounds: pick many files at once, or a zip with a whole folder.</p>'}${cur?`<label class="mvk">This sound is filed under <select id="kitkind" aria-label="File this sound under">${KCAT.map(([k,t])=>`<option value="${k}" ${k===cur.kind?'selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>`:''}`;
 }
 const bassId=()=>S.bs.snd!=='wav'||!bassWav?'':LIB.find(x=>bassWav.lid?x.id===bassWav.lid:x.name===bassWav.name)?.id||'own';
 const bassList=()=>{const s=[...LIB].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));return[s.filter(x=>x.kind==='bass'),s.filter(x=>x.kind!=='bass')]};
@@ -2832,7 +2890,7 @@ let blC='bass';
 function bassPick(){
   const c=bassId(),cur=LIB.find(x=>x.id===c),cats=[...KCAT].sort((a,b)=>(b[0]==='bass')-(a[0]==='bass')).filter(([k])=>libIn(k).length);if(cats.length&&!cats.some(x=>x[0]===blC))blC=cats[0][0];const l=cats.length?libIn(blC):[];
   const rows=[['','Built-in sub bass'],...(c==='own'?[['own',bassWav.name]]:[]),...(cur&&!l.includes(cur)?[cur]:[]).map(x=>[x.id,x.name]),...l.map(x=>[x.id,x.name])],now=rows.find(r=>r[0]===c)?.[1]||rows[0][1];
-  return`${cats.length?`<div class="chips" id="libcat">${cats.map(([k,t])=>`<button data-bc="${k}" aria-pressed="${k===blC}">${t} ${libIn(k).length}</button>`).join('')}</div>`:''}<div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><span id="kitnow">${esc(now.replace(AUD,''))}</span><button data-step="1" aria-label="Next sound">→</button></div>${rows.length>1?slist('bass',rows,c):''}${cur?`<label class="mvk">This sound is filed under <select id="bskind" aria-label="File this sound under">${KCAT.map(([k,t])=>`<option value="${k}" ${k===cur.kind?'selected':''}>${t}</option>`).join('')}</select></label>`:''}`;
+  return`<div class="lib"><button data-step="-1" aria-label="Previous sound">←</button><button id="kitnow" data-pick aria-expanded="${pickO}" title="Show all sounds">${esc(now.replace(AUD,''))}</button><button data-step="1" aria-label="Next sound">→</button></div>${pickO?`<div class="pick">${cats.length?`<div class="chips" id="libcat">${cats.map(([k,t])=>`<button data-bc="${k}" aria-pressed="${k===blC}">${t} ${libIn(k).length}</button>`).join('')}</div>`:''}${rows.length>1?slist('bass',rows,c):''}${LIB.some(x=>x.kind==='bass')||c?'':'<p class="hint" style="margin:0">Add your own bass sounds: single notes work best. Pick many files at once, or a zip with a whole folder.</p>'}${cur?`<label class="mvk">This sound is filed under <select id="bskind" aria-label="File this sound under">${KCAT.map(([k,t])=>`<option value="${k}" ${k===cur.kind?'selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>`:''}`;
 }
 const bassHear=()=>{if(run)return;const x=plan().B.find(x=>x.T>=edBar*4)||{f:55,ph:0,vel:.9,T:0,h:{t:1,d:.6}},t=ctx.currentTime+.02;keepAuto(bassAt(ctx,master,x,t,t+Math.min(.9,x.h.d)))};
 let bassTok=0,kitTok=0,want={};
@@ -2847,6 +2905,7 @@ async function pickBass(v){if(v&&v!=='own')return useBass(v);bassTok++;edit(()=>
 async function pickKit(v){if(v==='own')return;if(v)return useLib(v,dy);kitTok++;await setKit(dy);await flips();saveKit();PL=null;fxWarm();if(run?.kind==='live')relive();panel();say(`${KN[dy]} uses the built-in sound.`);if(!run)keepAuto(drumHit(ctx,master,{y:dy,vel:.95},ctx.currentTime+.01))}
 $('tpanel').addEventListener('change',e=>{if(e.target.id==='kitkind'){const x=LIB.find(x=>x.id===kitId(dy)),k=e.target.value;if(x){x.kind=k;x.man=1;libC={y:dy,k};libIdx().catch(()=>{});panel();say(`${x.name} is now filed under ${KCAT.find(q=>q[0]===k)[1].toLowerCase()}.`)}}if(e.target.id==='bskind'){const x=LIB.find(x=>x.id===bassId()),k=e.target.value;if(x){x.kind=k;x.man=1;blC=k;libIdx().catch(()=>{});panel();say(`${x.name} is now filed under ${KCAT.find(q=>q[0]===k)[1].toLowerCase()}.`)}}});
 $('tpanel').addEventListener('click',e=>{const d=e.target.dataset;
+  if('pick'in d){pickO=!pickO;SPV={};spStop();panel();return}
   if(d.step&&trk==='dr'){const l=['',...(libC.y===dy?libIn(libC.k):libFor(dy)[0][1]).map(x=>x.id)],v=stepTo('k'+dy+libC.k,l,kitId(dy),+d.step);pickKit(v)}
   if(d.lc){libC={y:dy,k:d.lc};panel()}
   if(d.bc){blC=d.bc;SPV={};panel()}
@@ -2866,7 +2925,7 @@ function undoBtn(){$('lvundo').disabled=!fxCan()}
 $('lvundo').onclick=fxUndo;
 
 async function keep(files){try{const me=kept={files:files.map(f=>({name:f.name,blob:f})),drop:[]};for(const x of me.files){const b=x.blob,q=[];for(let i=0;i<b.size;i+=8388608)q.push(new Blob([await b.slice(i,i+8388608).arrayBuffer()]));x.blob=new File(q,x.name)}if(kept!==me)return;badge();await putLast();tidyAud().catch(()=>{})}catch(e){say($('msg').textContent+' This browser could not store the stems, so load them again next time.')}}
-const ro=new ResizeObserver(()=>draw());const re3=new ResizeObserver(()=>strip());const re4=new ResizeObserver(()=>gfx());re4.observe($('gfx'));document.fonts?.ready.then(()=>gfx());re3.observe($('lvstrip'));ro.observe($('wave'));
+const ro=new ResizeObserver(()=>draw());const re3=new ResizeObserver(()=>strip());const re4=new ResizeObserver(()=>gfx());re4.observe($('gfx'));re4.observe($('gfx2'));document.fonts?.ready.then(()=>gfx());re3.observe($('lvstrip'));ro.observe($('wave'));
 let edcw=0;const re2=new ResizeObserver(()=>{const w=$('ed').clientWidth;if(w&&w!==edcw){edcw=w;seqDraw()}});re2.observe($('ed'));
 
 /* ---------- testbeat (selvlavet, 92 BPM, 16 bars) ---------- */

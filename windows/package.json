@@ -1,0 +1,20 @@
+{
+  "name": "stempeecee",
+  "productName": "SteMPeeCee",
+  "version": "1.0.0",
+  "description": "Chop stems into beats",
+  "author": "SteMPeeCee",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "copy": "node build.mjs --copy", "start": "npm run copy && electron .", "build": "node build.mjs" },
+  "devDependencies": { "electron": "45.8.3", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "com.stempeecee.app",
+    "productName": "SteMPeeCee",
+    "files": ["main.js", "app/**", "build/icon.png"],
+    "electronLanguages": ["en-US"],
+    "npmRebuild": false,
+    "publish": null,
+    "win": { "icon": "build/icon.ico", "target": ["dir"] }
+  }
+}

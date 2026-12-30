@@ -1,0 +1,58 @@
+# SteMPeeCee: vejledning til Claude Code
+
+SteMPeeCee er en sampler og et lille musikprogram i browseren: man henter stems (fx fra Suno), chopper dem på 16 pads, bygger blokke, sætter dem sammen til en sang og lægger trommer, bas og effekter på.
+
+Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, hvad en ændring gør for musikken, ikke hvordan koden ser ud.
+
+## Vigtigst
+
+1. **Gemte projekter må aldrig gå tabt.** De ligger i IndexedDB (`stempeecee`, version 1, store `s`) og localStorage (`stempeecee-…`). Omdøb eller ryd aldrig noget af det. Nye felter skal have en standardværdi i `fresh()`, og gamle projekter skal kunne åbnes via `upgrade()`.
+2. **`main` er den rigtige udgave.** Et push til `main` opdaterer hjemmesiden efter et par minutter, og Windows-programmet henter den ved næste start. Arbejd på en gren, kør testen, og spørg ejeren, før noget kommer på `main`.
+3. **Kør `node tools/stamp.mjs` før hver udgivelse.** Den sætter ny versionsdato. Uden den henter Windows-programmet ikke den nye udgave.
+4. **Repoet er offentligt.** Læg aldrig sange, stems, projektfiler eller nøgler i det.
+
+## Filerne
+
+- `index.html`: hele appen, både udseende og kode. Den redigeres direkte. Der er intet byggetrin.
+- `sw.js`, `manifest.webmanifest`, ikoner: gør at siden virker uden net og fra hjemmeskærmen.
+- `jszip.min.js`, `lame.js`, `font.woff2`: færdige dele, rør dem ikke. Appen skal kunne køre helt uden net, så hent intet fra andre sider.
+- `windows/`: Windows-programmet (Electron). `main.js` viser den samme `index.html` i et vindue.
+- `tests/smoke.mjs`: hurtig prøve med det indbyggede test-beat.
+
+## Kommandoer
+
+    npx serve .                          prøv siden lokalt
+    cd tests && npm install && npx playwright install chromium && npm test
+    cd windows && npm install && npm start    prøv Windows-programmet
+    cd windows && npm run build          byg windows/dist/SteMPeeCee-Setup.exe
+
+`npm run build` kræver NSIS (`winget install NSIS.NSIS`). Ændringer i `index.html` kræver ikke en ny installationsfil, kun ændringer i `windows/` gør. Hæv så versionen i både `package.json` og `setup.nsi`. Mappen, `appId`, `app://stempeecee` og programnavnet må ikke ændres, for så finder programmet ikke de gemte projekter.
+
+`npm start` åbner også en nyere udgave fra hjemmesiden, hvis den findes. Kør `node tools/stamp.mjs` først, når du vil se dine lokale ændringer.
+
+## Sådan hænger `index.html` sammen
+
+- `S` er hele projektet. Alle ændringer går gennem `edit(()=>…)`, som også giver Fortryd. `mark()` og `save()` bruges, når noget trækkes eller drejes.
+- `plan()` regner sangen ud (blokke, trommer, bas, længde) og huskes, til noget ændres. `cur()` er den valgte blok, `trk` det valgte spor, `tab` siden (`chop`, `seq`, `song`, `live`), og `show(t)` skifter side.
+- Afspilning: `startRun`, `tickRun`, `fire`, `startVoice`. Trommer: `drumHit`. Bas: `bassAt`.
+- Song spiller effekterne direkte. Live bruger en færdigregnet udgave (`prep`), og eksport går gennem `liveBuf`. **En effekt skal lyde ens alle tre steder.**
+- Tegning: `seqDraw`, `songDraw`, `liveDraw`. Foldbare sektioner laves med `fold(...)`.
+- PC-layoutet: `layout()` flytter de samme dele ind i `#dtw` og sætter klassen `dt` på `body`. Telefonens layout er det normale. Alt nyt skal prøves begge steder.
+- MIDI: `midiIn`, `midiCC`, `padDown`, `padUp`. Indstillingerne ligger i `stempeecee-midi`.
+
+## Faldgruber
+
+- iPhone lukker siden, hvis den bruger for meget hukommelse. Frigiv lyd, der ikke bruges, og byg effekter først, når de skal spilles.
+- iPhone tillader kun lyd efter et tryk. Derfor findes `wake`.
+- Kick og effekter med dyb bas kan æde hinandens bund. Lyt til eller mål bunden, når de rammer samtidig.
+- Der må ikke komme dobbelte kicks eller hi-hats, når trommerne lægges oven på originalen.
+- Et pad i Live, der får en ny effekt, må ikke ændre gamle sange. Gamle effekter skal stadig kunne spilles.
+
+## Smag og stil
+
+- Al tekst i appen er på engelsk, og navnet skrives **SteMPeeCee**.
+- Enkelt og rent, inspireret af Teenage Engineering: mørkegrå, terrakotta, sennepsgul og off-white.
+- Lyden er klassisk boom bap: DJ Premier, Dr. Dre, The Alchemist, No ID. Når trommerne spiller, ligger der en snare på 2 og 4.
+- Live-effekter skal være diskrete og passe til old school hip hop: variation, breaks, opbygning mod et slag og små finurligheder.
+- I Sequence ligger gitteret nederst på telefonen. I Song ligger Sounds lige under playlisten.
+- Fjern ikke funktioner uden at spørge.

@@ -7,7 +7,7 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 ## Vigtigst
 
 1. **Gemte projekter må aldrig gå tabt.** De ligger i IndexedDB (`stempeecee`, version 1, store `s`) og localStorage (`stempeecee-…`). Omdøb eller ryd aldrig noget af det. Nye felter skal have en standardværdi i `fresh()`, og gamle projekter skal kunne åbnes via `upgrade()`.
-2. **`main` er den rigtige udgave.** Et push til `main` opdaterer hjemmesiden efter et par minutter, og Windows-programmet henter den ved næste start. Arbejd på en gren, kør testen, og spørg ejeren, før noget kommer på `main`.
+2. **`main` er den rigtige udgave.** Et push til `main` opdaterer hjemmesiden efter et par minutter, og Windows-programmet henter den ved næste start. Kør altid testen først. Ejeren har sagt, at ændringer lavet i Claude-chatten skal på `main` med det samme uden at spørge, medmindre han klart siger noget andet. I Claude Code: arbejd på en gren, og spørg først.
 3. **Kør `node tools/stamp.mjs` før hver udgivelse.** Den sætter ny versionsdato. Uden den henter Windows-programmet ikke den nye udgave.
 4. **Repoet er offentligt.** Læg aldrig sange, stems, projektfiler eller nøgler i det.
 

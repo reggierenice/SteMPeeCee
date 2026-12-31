@@ -421,7 +421,7 @@ body.dt :is(#lanewrap,#ed,#hed){scrollbar-width:thin;scrollbar-color:#5b5751 tra
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 31 Dec 2026, 02:41</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 31 Dec 2026, 03:29</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><label class="lb2" for="bpm">Tempo of the song</label><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><label class="lb2" for="fitn">Fit to:</label><div class="row"><input id="fitn" type="number" step="1" min="40" max="240" inputmode="decimal"><button id="fitgo" class="pri">Fit</button><button id="fitoff">Remove</button></div><p class="hint" id="fith" style="margin:10px 0 0"></p><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="ldlg" aria-labelledby="ldt"><div class="dh"><h2 id="ldt">My sounds</h2><button id="lclose">Close</button></div><div class="chips" id="lcat"></div><div id="llist"></div><p class="hint" id="lmsg" role="status"></p><div class="row"><button id="ladd">Add to my sounds</button><button data-dbx="lib">Add from Dropbox</button><button id="lfile">Load files to pads</button></div><input id="libf" type="file" multiple accept="audio/*,.wav,.mp3,.aif,.aiff,.zip" hidden></dialog>
@@ -1222,6 +1222,7 @@ const full=e=>{const[a,b]=span(e);return(b-a)/beatS()},rid=e=>e.k+'|'+(e.x??e.a)
 let seqAt={id:0,b:0};const sqB=()=>seqAt.id===cur().id&&seqAt.b<cur().bars*4?seqAt.b:0;
 function phMark(){const p=$('ph');if(!p)return;const b=sqB();p.hidden=!cur().ev.length&&!b;p.classList.add('idle');p.style.transform=`translateX(${76+b*4*edW}px)`;document.querySelectorAll('#beats b').forEach((x,i)=>x.classList.toggle('at',i===b))}
 function startRun(kind,rec=false,o=0,go){
+  folOff.clear();
   if(busy||!stems.length)return;if(prepping&&!go)return;
   if(kind==='song'&&!plan().len){say('The song is empty. Add a block first.');return}
   wake({type:'x'});if(kind==='song'&&fxOn()&&!go&&fxSoon(o)){prepping++;transport();fxWait(o).finally(()=>{prepping--;if(tab==='live'&&run?.kind==='live')return transport();startRun(kind,rec,o,1)});return}stopAll();
@@ -1281,9 +1282,9 @@ function heads(){ // afspilningsstreger og optælling
   else if(run?.rec){const el=$('rec'),t=b<0?String(Math.min(4,Math.ceil(-b))):'Stop recording';if(el.textContent!==t)el.textContent=t}
   if(run?.kind==='live'&&tab==='live'){strip();if((run.sq||'')!==[...seqOn.keys()].join()){run.sq=[...seqOn.keys()].join();fxPads()}}
   edHead(b);const ph=$('ph'),sp=$('sph');
-  if(ph){const on=run?.kind==='pat'&&b>=0;if(!on){if(!ph.classList.contains('idle'))phMark()}else{ph.hidden=false;ph.classList.remove('idle');const x=76+mod(b+run.o,cur().bars*4)*4*edW,w=$('ed');ph.style.transform=`translateX(${x}px)`;if(!drag&&performance.now()-edTouch>2500&&(x>w.scrollLeft+w.clientWidth-20||x<w.scrollLeft+76))w.scrollLeft=x-90}}
+  if(ph){const on=run?.kind==='pat'&&b>=0;if(!on){if(!ph.classList.contains('idle'))phMark()}else{ph.hidden=false;ph.classList.remove('idle');const x=76+mod(b+run.o,cur().bars*4)*4*edW,w=$('ed');ph.style.transform=`translateX(${x}px)`;if(!drag&&!folOff.has('ed')&&performance.now()-edTouch>2500&&(x>w.scrollLeft+w.clientWidth-20||x<w.scrollLeft+76))w.scrollLeft=x-90}}
   if(sp){const on=(run?.kind==='song'||run?.kind==='live')&&b>=0;if(on){sp.hidden=false;sp.classList.remove('idle');const x=HD+SP(b+run.o)*BW/4;sp.style.transform=`translateX(${x}px)`;
-    const w=$('lanewrap');if(x>w.scrollLeft+w.clientWidth-40||x<w.scrollLeft+HD)w.scrollLeft=x-HD-20}}
+    const w=$('lanewrap');if(!folOff.has('lanewrap')&&(x>w.scrollLeft+w.clientWidth-40||x<w.scrollLeft+HD))w.scrollLeft=x-HD-20}}
 }
 let edW=20,edZ=1,edS=null;const EZ=[.5,1,1.6,2.6];
 const chip=(p,on,at)=>`<button class="chip" ${at}="${p.id}" style="--c:${COL[p.c]};--k:${INK(p.c)}" aria-pressed="${on}">${esc(p.name)}</button>`;
@@ -1307,12 +1308,15 @@ function seqDraw(){
     :p.ev.length?'<button data-a="quant">Quantize all</button><button data-a="clear">Clear block</button><span class="hint" style="margin:0">'+(DSK?'Click a hit to select it, then drag to move it. Click the grid to add one, and right-click to delete.':'Swipe to scroll. Tap a hit to select it, then drag to move it. Tap the grid to add one, and tap a hit twice to delete it.')+'</span>'
     :'<span class="hint" style="margin:0">Press Record, wait for the count and play the pads. Or tap the grid to place the selected pad.</span>';
 }
+// ruller man selv, slipper visningen markøren, til man trykker Play igen eller flytter markøren
+const folOff=new Set();{const at={},ids=['lanewrap','ed','rw'],hit=e=>{const b=e.target.closest?.('#lanewrap,#ed,#rw');if(b)at[b.id]=performance.now()};for(const n of['touchmove','wheel'])document.addEventListener(n,hit,{capture:true,passive:true});document.addEventListener('pointermove',e=>{if(e.buttons)hit(e)},{capture:true,passive:true});document.addEventListener('pointerdown',e=>{if(ids.includes(e.target.id))at[e.target.id]=performance.now()+6e4},true);document.addEventListener('pointerup',()=>{for(const i of ids)if(at[i]>performance.now())at[i]=performance.now()},true);
+  document.addEventListener('scroll',e=>{const i=e.target.id;if(run&&at[i]&&performance.now()-at[i]<350)folOff.add(i)},{capture:true,passive:true})}
 let edRows=[],edTouch=0;
 const edBarW=()=>16*edW,edCur=()=>{const e=$('ed'),n=cur().bars;return e.scrollLeft+e.clientWidth>=e.scrollWidth-3&&e.scrollLeft>3?n-Math.max(1,Math.floor((e.clientWidth-76)/edBarW()+.02))+1:Math.min(n,Math.floor((e.scrollLeft+edBarW()*.35)/edBarW())+1)};
 function edPos(){const n=cur().bars,e=$('ed'),see=Math.max(1,Math.floor((e.clientWidth-76)/edBarW()+.02)),b=Math.max(1,edCur());$('edpos').textContent=see>=n?`${n} bar${n>1?'s':''}`:see>1?`Bars ${b} to ${Math.min(n,b+see-1)} of ${n}`:`Bar ${b} of ${n}`;
   const q=(k,v)=>$('ednav').querySelector(k).disabled=v;q('[data-eb="-1"]',e.scrollLeft<3);q('[data-eb="1"]',e.scrollLeft+e.clientWidth>=e.scrollWidth-3);const fit=(e.clientWidth-76)/(n*16);q('[data-ez="-1"]',edZ===0||edW<=fit+.01);q('[data-ez="1"]',edZ===EZ.length-1)}
 $('ed').addEventListener('scroll',edPos,{passive:true});$('ed').addEventListener('pointerdown',()=>edTouch=performance.now());
-$('ednav').onclick=e=>{const d=e.target.dataset,E=$('ed');edTouch=performance.now();
+$('ednav').onclick=e=>{const d=e.target.dataset,E=$('ed');edTouch=performance.now();if(run)folOff.add('ed');
   if(d.eb)E.scrollTo({left:Math.max(0,(edCur()-1+ +d.eb)*edBarW()),behavior:'smooth'});
   if(d.ez){const at=E.scrollLeft/edW,w0=edW;if(edS!=null){edZ=Math.max(0,EZ.findLastIndex(z=>z<=edS+.001));if(+d.ez<0&&EZ[edZ]<edS-.001)edZ++;edS=null}for(let k=0;k<EZ.length;k++){const z=edZ+ +d.ez;if(z<0||z>=EZ.length)break;edZ=z;seqDraw();if(Math.abs(edW-w0)>.01)break}E.scrollLeft=at*edW;edPos()}};
 function allDraw(){foldSum();seqDraw();songDraw();if(tab==='live')liveDraw();gfx();transport()}
@@ -1759,7 +1763,7 @@ function l1Mark(){ // det, der gentages, får en ramme gennem alle spor; resten 
 let pos=0; // hvor vi er i sangen, i bars. Fælles for Song og Live
 const songBar=()=>{if(!run||run.kind==='pat')return pos;const n=plan().len/4,b=(ctx.currentTime-run.t0)/beatP()+run.o;return!n?0:!S.loop&&b>=(run.last==null?1:run.last+1)*n*4-.05?0:(r=>r===Math.floor(run.o/4+1e-6)?run.o/4:r)(Math.floor(SP(Math.max(run.o,b))/4+1e-6))};
 function startBeat(){const n=plan().len/4;pos=Math.max(0,pos<n?pos:Math.ceil(n)-1);return pos*4}
-function seek(b){ // flyt markøren; spiller sangen, fortsætter den derfra
+function seek(b){folOff.clear(); // flyt markøren; spiller sangen, fortsætter den derfra
   if(run?.rec)return;const k=run?.kind;pos=Math.max(0,Math.floor(b+1e-6)/4);startBeat();
   if(!selHit&&!fxEv&&selRow==null&&edFol){const o=pgOf(edBar);edBar=Math.floor(pos);if(!isB()&&pgOf(edBar)!==o)edTurn()}
   if(k==='song')startRun('song',false,pos*4);else if(k==='live')tab==='live'?startLive(false,pos*4):startRun('song',false,pos*4);else transport();mark_(!run);if(tab==='live')strip();info()}
@@ -2596,6 +2600,7 @@ function songSync(){ // effekter slået til, fra eller ændret, mens sangen spil
   if(!fxOn()){if(G){G.kill();G=null}seqOn.clear();if(run.late)run.late.length=0;busOff();return}
   if(!SB)busOn();if(!G||gDirty===2||gDirty&&G.sig!==gSig())songG();gDirty=0}
 async function startLive(rec=false,o=0){
+  folOff.clear();
   if(busy||prepping||!stems.length)return;if(!plan().len){say('The song is empty. Build it in Song first.');return}
   wake({type:'x'});if(!await prep())return;stopAll();convWarm();
   if(rec){S.tr.fx=true;S.mu.fx=false;save()}
@@ -3440,7 +3445,7 @@ $('rdlg').addEventListener('keyup',e=>e.stopPropagation());$('rdlg').addEventLis
   else if(k==='arrowup'||k==='arrowdown'){no();if(l.length){const d=(k==='arrowup'?1:-1)*(e.shiftKey?12:1);edit(()=>rShift(l,0,d));if(l.length===1)rHear(rRow(l[0])+d)}}else if(k==='arrowleft'||k==='arrowright'){no();if(l.length)edit(()=>rShift(l,(k==='arrowleft'?-1:1)*rS.g,0))}
   else if(!c&&(k==='d'||k==='b')){rS.tool='draw';rDraw()}else if(!c&&(k==='s'||k==='e')){rS.tool='pick';rDraw()}});
 function rLoop(){if(!rO)return;const on=run?.kind==='song'||run?.kind==='live',T=on?songNow()??((ctx.currentTime-run.t0)/beatP()+run.o):pos*4,x=Math.max(0,T)*rS.bw,h=$('rph');h.style.transform=`translateX(${x}px)`;h.classList.toggle('idle',!on);$('rplay').classList.toggle('on',!!on);
-  if(on&&!rD&&performance.now()-rTch>1800){const w=RW.clientWidth-RKW;if(x>RW.scrollLeft+w-30||x<RW.scrollLeft)RW.scrollLeft=x-30}requestAnimationFrame(rLoop)}
+  if(on&&!rD&&!folOff.has('rw')&&performance.now()-rTch>1800){const w=RW.clientWidth-RKW;if(x>RW.scrollLeft+w-30||x<RW.scrollLeft)RW.scrollLeft=x-30}requestAnimationFrame(rLoop)}
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-roll]'))rOpen()});
 /* ---------- Dropbox: kun læseadgang. Nøglen ligger på enheden ---------- */
 const DBK='lrnxadjoseuzkww',DBS='files.metadata.read files.content.read';

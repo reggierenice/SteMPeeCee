@@ -40,6 +40,11 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 - PC-layoutet: `layout()` flytter de samme dele ind i `#dtw` og sætter klassen `dt` på `body`. Telefonens layout er det normale. Alt nyt skal prøves begge steder.
 - MIDI: `midiIn`, `midiCC`, `padDown`, `padUp`. Indstillingerne ligger i `stempeecee-midi`.
 
+- Piano roll til bassen: `rOpen`, `rDraw`, dialogen `#rdlg`. Egne noder ligger i `S.bs.sp.add`, rettelser i `S.bs.sp.e` (tid, tone, længde, anslag). `S.bs.src` slår sangens egne noder fra.
+- Effekter følger den blok i første spor, de starter i: `fxFollow`. Alt, der flytter, sletter eller ændrer længden på blokke, skal gå gennem `reord` eller kalde `fxFollow`.
+- Lydspor: `S.auo` bestemmer, om Live-effekter og sample-effekter rammer sporet. Song, Live og eksport skal give det samme.
+- Dropbox: `dbOpen`, `dbApi`. Kun læseadgang, login med kode (PKCE). App key er ikke hemmelig og kan stå i `DBK`. App secret må aldrig bruges eller gemmes.
+
 ## Faldgruber
 
 - iPhone lukker siden, hvis den bruger for meget hukommelse. Frigiv lyd, der ikke bruges, og byg effekter først, når de skal spilles.

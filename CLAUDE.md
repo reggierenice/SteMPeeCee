@@ -45,6 +45,8 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 - `S.live.pads`: de første 48 er pads i Live. Derefter ligger skjulte pads med ældre effekter (`FX.k.old`), som en sang stadig bruger. En effekt, der tages af brug, flyttes derhen i `fixPads`, så den aldrig optager et pad.
 - Lydspor: op til otte (`AKS`: `au`, `au2` …). Et klip hører til sporet i `c.tk`. `auOpt(k)` (`S.auo` og `S.auos`) bestemmer, om Live-effekter og sample-effekter rammer sporet. Song, Live og eksport skal give det samme.
 - Streaming level (`lvl` i `S.sfx`): måler hele den færdige sang efter ITU-R BS.1770 (`lvMeas`) og skruer på `outG` efter alt andet, aldrig over −1 dB true peak. Eksport måler altid igen (`lvOut`). Stems bliver ikke rørt.
+- Når effekter rettes, mens Song spiller, retter `songFix` det, der allerede lyder (`run.fg` sættes i `save()`). Effekter, der lægger slag efter deres længde (`FXLEN`), startes igen det samme sted. En effekts `on(at, skip, info)` skal kunne begynde midt i.
+- `stopVoice` må ikke annullere et chops egen udtoning, når det alligevel slutter. Ellers klikker det ved hvert chop-skift. `fxFill` holder pauser, mens sangen spiller, så lyden ikke hakker.
 - Lyt i Chop: `audGo`, `audStop`, `audR` (hvilket stykke: hele sangen, et pad eller 2, 4 eller 8 takter). Rettelser i Fine-tune går gennem `tune`, så lyden fortsætter, mens man retter. Trinene i ms ligger i `MS` og `ftS`.
 - Dropbox: `dbOpen`, `dbApi`. Kun læseadgang, login med kode (PKCE). App key er ikke hemmelig og kan stå i `DBK`. App secret må aldrig bruges eller gemmes.
 

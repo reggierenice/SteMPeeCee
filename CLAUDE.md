@@ -43,7 +43,7 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 - Piano roll til bassen: `rOpen`, `rDraw`, dialogen `#rdlg`. Egne noder ligger i `S.bs.sp.add`, rettelser i `S.bs.sp.e` (tid, tone, længde, anslag). `S.bs.src` slår sangens egne noder fra.
 - Effekter følger den blok i første spor, de starter i: `fxFollow`. Alt, der flytter, sletter eller ændrer længden på blokke, skal gå gennem `reord` eller kalde `fxFollow`.
 - `S.live.pads`: de første 48 er pads i Live. Derefter ligger skjulte pads med ældre effekter (`FX.k.old`), som en sang stadig bruger. En effekt, der tages af brug, flyttes derhen i `fixPads`, så den aldrig optager et pad.
-- Lydspor: `S.auo` bestemmer, om Live-effekter og sample-effekter rammer sporet. Song, Live og eksport skal give det samme.
+- Lydspor: op til otte (`AKS`: `au`, `au2` …). Et klip hører til sporet i `c.tk`. `auOpt(k)` (`S.auo` og `S.auos`) bestemmer, om Live-effekter og sample-effekter rammer sporet. Song, Live og eksport skal give det samme.
 - Dropbox: `dbOpen`, `dbApi`. Kun læseadgang, login med kode (PKCE). App key er ikke hemmelig og kan stå i `DBK`. App secret må aldrig bruges eller gemmes.
 
 ## Faldgruber

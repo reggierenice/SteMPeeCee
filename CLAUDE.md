@@ -16,6 +16,7 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 - `index.html`: hele appen, både udseende og kode. Den redigeres direkte. Der er intet byggetrin.
 - `sw.js`, `manifest.webmanifest`, ikoner: gør at siden virker uden net og fra hjemmeskærmen.
 - `jszip.min.js`, `lame.js`, `font.woff2`: færdige dele, rør dem ikke. Appen skal kunne køre helt uden net, så hent intet fra andre sider.
+- `split.js`: deler én lydfil i stems (kører i en Web Worker). `scnet-large.onnx` er AI-modellen, og `ort.js`, `ort-wasm.js` og `ort-wasm.wasm` får den til at køre. Rør ikke de fire sidste. Licenserne står i `split-license.txt` og skal følge med.
 - `windows/`: Windows-programmet (Electron). `main.js` viser den samme `index.html` i et vindue.
 - `tests/smoke.mjs`: hurtig prøve med det indbyggede test-beat.
 
@@ -49,6 +50,7 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 - `stopVoice` må ikke annullere et chops egen udtoning, når det alligevel slutter. Ellers klikker det ved hvert chop-skift. `fxFill` holder pauser, mens sangen spiller, så lyden ikke hakker.
 - Lyt i Chop: `audGo`, `audStop`, `audR` (hvilket stykke: hele sangen, et pad eller 2, 4 eller 8 takter). Rettelser i Fine-tune går gennem `tune`, så lyden fortsætter, mens man retter. Trinene i ms ligger i `MS` og `ftS`.
 - Status under eksport: panelet `#xpb` nederst på skærmen. `exporting(f, navn)` åbner det, og `say(…)` skriver i det, så længe der eksporteres. Procent og "track 3 of 10" i teksten bliver til bjælken.
+- Split af én fil: `spAsk`, `spSplit`, `spFiles`. Kun på computer, for browseren på telefonen har ikke hukommelse nok. Filerne hentes første gang og gemmes i deres egen database (`stempeecee-split`), aldrig i projekternes. Hæv `SPLV`, når en af splitterens filer ændres. Grafikkortet bruges, hvis det regner rigtigt, ellers processoren. `sw.js` og `windows/main.js` sender to COOP/COEP-linjer, så splitteren må bruge flere kerner.
 - Dropbox: `dbOpen`, `dbApi`. Kun læseadgang, login med kode (PKCE). App key er ikke hemmelig og kan stå i `DBK`. App secret må aldrig bruges eller gemmes.
 
 ## Faldgruber

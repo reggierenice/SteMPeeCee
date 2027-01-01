@@ -13,10 +13,11 @@ const whole=s=>when(s)>0&&s.includes('SteMPeeCee')&&/<\/script>\s*(<\/body>\s*(<
 let page='';
 function pick(){page=fs.readFileSync(path.join(IN,'index.html'),'utf8');try{const l=fs.readFileSync(own(),'utf8');if(whole(l)&&when(l)>when(page))page=l}catch(e){}}
 async function update(){try{const r=await net.fetch(SITE+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)return;const s=await r.text();if(whole(s)&&when(s)>when(page)){fs.writeFileSync(own()+'.new',s);fs.renameSync(own()+'.new',own());return s}}catch(e){}}
+const ISO={'cross-origin-opener-policy':'same-origin','cross-origin-embedder-policy':'require-corp'}; // så splitteren må bruge flere kerner
 async function serve(q){const n=decodeURIComponent(new URL(q.url).pathname).slice(1)||'index.html';
-  if(n==='index.html')return new Response(page,{headers:{'content-type':T.html,'cache-control':'no-store'}});
+  if(n==='index.html')return new Response(page,{headers:{...ISO,'content-type':T.html,'cache-control':'no-store'}});
   if(n==='sw.js'||!/^[\w.-]+$/.test(n)||n.startsWith('.'))return new Response('',{status:404});
-  const h={'content-type':T[n.split('.').pop()]||'application/octet-stream'};
+  const h={...ISO,'content-type':T[n.split('.').pop()]||'application/octet-stream'};
   try{return new Response(await fs.promises.readFile(path.join(IN,n)),{headers:h})}catch(e){}
   try{const r=await net.fetch(SITE+n);if(r.ok)return new Response(await r.arrayBuffer(),{headers:h})}catch(e){}
   return new Response('',{status:404})}

@@ -11,10 +11,10 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 ManifestDPIAware true
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey "ProductName" "${N}"
 VIAddVersionKey "FileDescription" "${N} Setup"
-VIAddVersionKey "FileVersion" "1.0.0"
+VIAddVersionKey "FileVersion" "1.1.0"
 VIAddVersionKey "LegalCopyright" "${N}"
 !define MUI_ICON "build\icon.ico"
 !define MUI_UNICON "build\icon.ico"
@@ -51,7 +51,7 @@ Section
   CreateShortCut "$DESKTOP\SteMPeeCee.lnk" "$INSTDIR\SteMPeeCee.exe"
   CreateShortCut "$SMPROGRAMS\SteMPeeCee.lnk" "$INSTDIR\SteMPeeCee.exe"
   WriteRegStr HKCU "${K}" "DisplayName" "${N}"
-  WriteRegStr HKCU "${K}" "DisplayVersion" "1.0.0"
+  WriteRegStr HKCU "${K}" "DisplayVersion" "1.1.0"
   WriteRegStr HKCU "${K}" "DisplayIcon" "$INSTDIR\SteMPeeCee.exe"
   WriteRegStr HKCU "${K}" "Publisher" "${N}"
   WriteRegStr HKCU "${K}" "UninstallString" '"$INSTDIR\Uninstall SteMPeeCee.exe"'

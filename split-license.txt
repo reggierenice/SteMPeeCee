@@ -1,0 +1,27 @@
+The stem splitter in SteMPeeCee (split.js, scnet-large.onnx, ort.js, ort-wasm.js, ort-wasm.wasm)
+
+scnet-large.onnx: SCNet-large by Weinan Tong et al. ("SCNet: Sparse Compression Network for Music Source
+Separation", ICASSP 2024), https://github.com/starrytong/SCNet, MIT License, Copyright (c) 2024 starrytong.
+Checkpoint distributed by https://github.com/ZFTurbo/Music-Source-Separation-Training; ONNX export with 8-bit
+weights by audiojs, https://huggingface.co/audiojs/scnet-large. File unchanged, only renamed.
+The model was trained on MUSDB18-HQ, a dataset with its own terms for research and education.
+
+split.js: the way segments are overlapped follows demix() in Music-Source-Separation-Training,
+MIT License, Copyright (c) 2024 Roman Solovyev (ZFTurbo).
+
+ort.js, ort-wasm.js, ort-wasm.wasm: ONNX Runtime Web 1.26.0, MIT License, Copyright (c) Microsoft Corporation.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -404,7 +404,7 @@ body.dt :is(#lanewrap,#ed,#hed){scrollbar-width:thin;scrollbar-color:#5b5751 tra
 <section class="fold tchop" data-fold="fine"><button class="fh" aria-expanded="true"><b>Fine-tune</b><small></small></button><div class="fb"><fieldset id="fine"><div id="ftw" class="seg"></div><div id="ftr"></div></fieldset>
 </div></section>
 <div id="work">
-<section id="padsec" aria-label="Pads"><div id="pads"></div><input id="padf" type="file" multiple accept="audio/*,.wav,.mp3" hidden>
+<section id="padsec" aria-label="Pads"><div id="pads"></div><input id="padf" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff,.flac,.zip" hidden>
 <div class="row bar"><div id="banks"></div></div>
 
 <div class="row tchop" style="margin-top:14px"><button id="song" class="ply">Play original</button></div><section id="stemcut" class="tchop"><button data-sc>Chop a stem into these pads</button></section>
@@ -425,7 +425,7 @@ body.dt :is(#lanewrap,#ed,#hed){scrollbar-width:thin;scrollbar-color:#5b5751 tra
 <dialog id="pdlg" aria-labelledby="ptt"><div class="dh"><h2 id="ptt">Projects</h2><button id="pclose">Close</button></div>
 <label for="pnow">Name</label><div class="row"><input id="pnow" type="text" maxlength="40"><button id="psave">Save</button><button id="pnew">Save as new</button></div>
 <p id="pmsg" role="status"></p><div id="plist"></div>
-<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 1 Jan 2027, 14:48</p></dialog>
+<p class="hint" id="phint">Projects live in this browser on this device. Save one to a file to back it up or move it. Open the file again with Load.</p><p class="hint" id="ver">Version 1 Jan 2027, 18:13</p></dialog>
 <dialog id="tdlg" aria-labelledby="tdt"><div class="dh"><h2 id="tdt">Tempo</h2><button id="tclose">Close</button></div><label class="lb2" for="bpm">Tempo of the song</label><div class="row"><input id="bpm" type="number" step="0.001" min="40" max="240" aria-label="BPM"><button id="half">÷2</button><button id="dbl">×2</button><button id="tap">Tap</button><button id="find">Detect</button></div><label class="lb2" for="fitn">Fit to:</label><div class="row"><input id="fitn" type="number" step="1" min="40" max="240" inputmode="decimal"><button id="fitgo" class="pri">Fit</button><button id="fitoff">Remove</button></div><p class="hint" id="fith" style="margin:10px 0 0"></p><p id="tmsg" role="status"></p></dialog>
 <dialog id="bdlg" aria-labelledby="bdt"><div class="dh"><h2 id="bdt">My bank</h2><button id="bclose">Close</button></div><label for="bknm">Name</label><div class="row"><input id="bknm" type="text" maxlength="24"><button id="bksave" class="pri">Save bank</button></div><p id="bmsg" role="status"></p><h2 style="font-size:17px;margin:0 0 10px">Saved banks</h2><div id="bklist"></div></dialog>
 <dialog id="ldlg" aria-labelledby="ldt"><div class="dh"><h2 id="ldt">My sounds</h2><button id="lclose">Close</button></div><div class="chips" id="lcat"></div><div id="llist"></div><p class="hint" id="lmsg" role="status"></p><div class="row"><button id="ladd">Add to my sounds</button><button data-dbx="lib">Add from Dropbox</button><button id="lfile">Load files to pads</button></div><input id="libf" type="file" multiple accept="audio/*,.wav,.mp3,.aif,.aiff,.zip" hidden></dialog>
@@ -1260,15 +1260,28 @@ async function addU(sid,blob,name){const b=shrink(await decode(await blob.arrayB
 const smpOut=()=>{const o={};for(const[k,p]of Object.entries(S.pads))if(isU(k)&&UB[p.sid]?.blob)o[p.sid]={blob:UB[p.sid].blob,name:UB[p.sid].name};for(const c of S.au||[])if(UB[c.sid]?.blob)o[c.sid]={blob:UB[c.sid].blob,name:UB[c.sid].name};return o};
 const putSmp=()=>idbPut(smpOut(),'smp:'+sig).catch(()=>say('This browser could not store the sample, so load it again next time.',1));
 async function loadSmp(){UB={};let m=forceSmp;forceSmp=null;const f=!!m;if(!m)try{m=await idb('readonly',s=>s.get('smp:'+sig))}catch(e){}for(const[k,v]of Object.entries(m||{}))try{await addU(k,v.blob,v.name)}catch(e){}if(f)putSmp()}
-async function loadPads(files){ // flere filer på én gang fylder de næste pads
-  const l=[...files].filter(f=>!/\.zip$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true})),st=sel,end=(Math.floor(st/16)+1)*16;if(!l.length||st<U0)return;
-  mark();let n=0,bad=0;for(let q=0,i=st;q<l.length&&i<end;q++)try{const sid='s'+Date.now().toString(36)+q;await addU(sid,l[q],l[q].name);S.pads[key(i)]={v:80,p:0,...S.pads[key(i)],sid,name:'',sh:0,en:0};delete S.pads[key(i)].lid;if($('ldlg').open)$('ldlg').close();i++;n++}catch(e){bad++}
-  save();putSmp();pads();side();seqDraw();nowTxt();draw();say(n?`Loaded ${n} sample${n>1?'s':''}${bad?`, ${bad} could not be read`:''}.`:'Those files could not be read. Try WAV or MP3.',!n);if(n===1)hit(st);
-}
+async function sndList(files){ // lydfiler, også inde i zip-filer, i navneorden
+  const l=[];for(const f of files){if(/\.zip$/i.test(f.name)){say('Unpacking the zip …');await tick();await zipper();const z=await JSZip.loadAsync(f);z.forEach((p,e)=>{if(!e.dir&&!p.startsWith('__MACOSX')&&!/(^|\/)\._/.test(p)&&AUD.test(p))l.push({p,get:()=>e.async('blob')})})}else if(AUD.test(f.name))l.push({p:f.webkitRelativePath||f.name,get:async()=>f})}
+  return l.sort((a,b)=>a.p.localeCompare(b.p,'en',{numeric:true}))}
+async function loadPads(files,st=sel){if(st<U0)return;let l;try{l=await sndList(files)}catch(e){say('That zip could not be unpacked. Unpack it first, then choose the samples.',1);return}
+  await fillPads(l.map(x=>({name:x.p.split('/').pop(),get:x.get})),st,files)}
+// det valgte pad først, derefter kun tomme pads i samme bank, og så nye banks. Fyldte pads bliver ikke rørt
+async function fillPads(l,st,files){
+  if(!l.length){say('No sounds found. Choose WAV or MP3 files, or a zip with them.',1);return}if(busy||st>=U0+S.ub*16)return;
+  const zn=files?.length===1&&/\.zip$/i.test(files[0].name)?files[0].name.replace(/\.zip$/i,'').trim().slice(0,24):'',b0=Math.floor((st-U0)/16),was=bankKeys(b0).some(k=>S.pads[k]?.sid),spot=[st];
+  for(let i=st+1;i<U0+(b0+1)*16;i++)if(!S.pads[key(i)]?.sid)spot.push(i);for(let b=S.ub;b<MAXB;b++)for(let i=0;i<16;i++)spot.push(U0+b*16+i);
+  const got=[],t0=Date.now().toString(36),P=S.pads;let bad=0,mem=0,full=false;busy=true;
+  try{for(let q=0;q<l.length&&got.length<spot.length;q++){if(ios&&mem>9e7){full=true;break}if(l.length>1&&q%4===0){say(`Loading sample ${q+1} of ${Math.min(l.length,spot.length)} …`);await tick()}
+    try{const sid='s'+t0+'p'+q.toString(36);await addU(sid,await l[q].get(),l[q].name);const u=UB[sid].buf;mem+=u.length*u.numberOfChannels*4;got.push({sid,lid:l[q].lid})}catch(e){bad++}}}finally{busy=false}
+  if(S.pads!==P||!got.length){for(const g of got)delete UB[g.sid];if(!got.length)say('Those files could not be read. Try WAV or MP3.',1);return} // et andet projekt blev åbnet imens
+  mark();got.forEach((g,q)=>{const i=spot[q],n=Math.floor((i-U0)/16);if(n>=S.ub)S.ub=n+1;const{src,lid,...o}=S.pads[key(i)]||{};S.pads[key(i)]={v:80,p:0,...o,sid:g.sid,name:'',sh:0,en:0,...(g.lid?{lid:g.lid}:{})}});
+  const last=spot[got.length-1],bs=[...new Set(spot.slice(0,got.length).map(i=>Math.floor((i-U0)/16)))];if(zn&&got.length>1){S.bn??={};let k=0;for(const n of bs)if((n!==b0||!was)&&!S.bn[n])S.bn[n]={n:k++?`${zn.slice(0,21)} ${k}`:zn}}
+  if($('ldlg').open)$('ldlg').close();PL=null;bank=UBK+b0;sel=st;picked=true;save();putSmp();pads();side();seqDraw();nowTxt();draw();const rest=l.length-got.length-bad;
+  say((got.length===1?`Pad ${st%16+1} now uses ${UB[got[0].sid].name}.`:`${got.length} samples on ${got.length} pads${bs.length>1?` in ${bs.length} banks`:''}.`)+(bad?` ${bad} could not be read.`:'')+(rest>0?full?` ${rest} more did not fit in the phone's memory.`:` There was no room for ${rest} more.`:''));if(got.length===1&&!run)hit(st)}
 function uSide(){
   const k=key(sel),u=uOf(k),p=S.pads[k]||{},nb=Math.floor((sel-U0)/16)+1;
-  $('eqbox').innerHTML=`<div class="eq"><div class="row"><button data-usnd>My sounds</button><button data-upick>${u?'Replace sample':'Load samples'}</button>${u?'<button data-uclear>Clear pad</button>':''}${nb===S.ub?'<button data-udel>Remove bank</button>':''}</div>
-    ${u?`<p style="margin:0">${esc(u.name)}</p><div class="cols"><label class="sl"><span>Volume</span><output>${p.v??80}</output>${KNOB('id="uv" data-uv="v"',p.v??80,0,110)}</label><label class="sl"><span>Pitch</span><output>${p.p>0?'+':''}${p.p||0}</output>${KNOB('id="up" data-uv="p"',p.p||0,-24,24)}</label></div><div class="row"><button data-ucut aria-pressed="${!!p.cut}">Cuts the chops</button><span class="hint" style="margin:0;flex:1 1 180px">${p.cut?'Playing this pad stops the chop that is playing.':'This pad plays on top of the chops.'}</span></div>`:'<p style="margin:0">Pick from My sounds, or load files. Several files at once fill the next pads too.</p>'}</div>`;
+  $('eqbox').innerHTML=`<div class="eq"><div class="row"><button data-usnd>My sounds</button><button data-upick>${u?'Replace sample':'Load samples'}</button><button data-dbx="lib">From Dropbox</button>${u?'<button data-uclear>Clear pad</button>':''}${nb===S.ub?'<button data-udel>Remove bank</button>':''}</div>
+    ${u?`<p style="margin:0">${esc(u.name)}</p><div class="cols"><label class="sl"><span>Volume</span><output>${p.v??80}</output>${KNOB('id="uv" data-uv="v"',p.v??80,0,110)}</label><label class="sl"><span>Pitch</span><output>${p.p>0?'+':''}${p.p||0}</output>${KNOB('id="up" data-uv="p"',p.p||0,-24,24)}</label></div><div class="row"><button data-ucut aria-pressed="${!!p.cut}">Cuts the chops</button><span class="hint" style="margin:0;flex:1 1 180px">${p.cut?'Playing this pad stops the chop that is playing.':'This pad plays on top of the chops.'}</span></div>`:'<p style="margin:0">Pick from My sounds, or load files or a zip. Several samples fill the next empty pads, and new banks if needed.</p>'}</div>`;
 }
 const COL=['#e0ac2f','#d4683f','#ece5d6','#93a267','#7fa0ac','#b0788a','#a98a63','#9b958b','#f6da92','#b27d12','#7c5c14','#f0ab90','#a03f22','#6b2a1d','#5e7043','#4b7484','#75445a','#5d5850'];
 const COLO=[8,0,9,10,11,1,12,13,2,3,14,4,15,5,16,6,7,17],INK=c=>{const n=parseInt(COL[c].slice(1),16),l=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);return l<118?'#f3ede0':'#262523'};
@@ -3247,10 +3260,10 @@ const libFix=()=>{let n=0;for(const x of LIB){if(x.v===2)continue;if(!x.man&&x.k
 const libIdx=()=>idb('readwrite',s=>s.put(LIB,'libidx'));
 async function addSounds(files,to){
   let l=[];const tk=to?'':trk; // lagt til fra bassen: så er det baslyde, uanset hvad filerne hedder
-  try{for(const f of files){if(/\.zip$/i.test(f.name)){say('Unpacking the zip …');await zipper();const z=await JSZip.loadAsync(f);z.forEach((p,e)=>{if(!e.dir&&!p.startsWith('__MACOSX')&&!/(^|\/)\._/.test(p)&&AUD.test(p))l.push({p,get:()=>e.async('blob')})})}else if(AUD.test(f.name))l.push({p:f.webkitRelativePath||f.name,get:async()=>f})}}
+  try{l=await sndList(files)}
   catch(e){say('That zip could not be unpacked. Unpack it first, then choose the sounds.',1);return}
   if(!l.length){say('No sounds found. Choose WAV or MP3 files, or a zip with them.',1);return}
-  l.sort((a,b)=>a.p.localeCompare(b.p,'en',{numeric:true}));const got=[];let old=0;
+  const got=[];let old=0;
   try{for(let i=0;i<l.length;i++){if(i%10===0){say(`Adding sound ${i+1} of ${l.length} …`);await tick()}
     const name=l[i].p.split('/').pop(),b=await l[i].get(),had=LIB.find(x=>x.name===name&&x.size===b.size);if(had){old++;if(tk==='bs')had.kind='bass';got.push(had);continue}
     const x={id:Date.now().toString(36)+i.toString(36),name,size:b.size,kind:tk==='bs'?'bass':kindOf(l[i].p),v:2};await idbPut({name,blob:new File([b],name)},'lib:'+x.id);LIB.push(x);got.push(x)}}
@@ -3558,7 +3571,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('[data-roll]'))rOpen
 const DBK='lrnxadjoseuzkww',DBS='files.metadata.read files.content.read';
 let DB={k:'',rt:'',path:''},dbTk=null,dbTo='stems',dbV='',dbC='',dbL=[],dbPick=new Map(),dbErr='',dbBusy='',dbQ='',dbN=0,dbA=null;try{DB={...DB,...JSON.parse(localStorage.getItem('stempeecee-dropbox')||'{}')}}catch(e){}
 const dbKey=()=>DBK||DB.k,dbSave=()=>{try{localStorage.setItem('stempeecee-dropbox',JSON.stringify(DB))}catch(e){}},b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dbW=ms=>new Promise(r=>setTimeout(r,ms));
-const DBP={stems:['Stems from Dropbox','Load'],sounds:['Sounds from Dropbox','Add'],lib:['Sounds from Dropbox','Add'],audio:['Audio from Dropbox','Add']};
+const DBP={stems:['Stems from Dropbox','Load'],sounds:['Sounds from Dropbox','Add'],lib:['Samples from Dropbox','Load'],audio:['Audio from Dropbox','Add']};
 async function dbFetch(u,o){let er;for(let i=0;i<4;i++){try{const r=await fetch(u,o);if(r.status===429||r.status>=500){er=Error('busy');await dbW(600*(i+1));continue}return r}catch(e){er=e;await dbW(350*(i+1))}}throw er} // Dropbox svarer af og til forkert første gang
 async function dbToken(p){const r=await dbFetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({client_id:dbKey(),...p})}),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.error_description||j.error||'login');e.auth=1;throw e}dbTk={t:j.access_token,z:Date.now()+(j.expires_in||14400)*1000-120000};if(j.refresh_token){DB.rt=j.refresh_token;dbSave()}return dbTk.t}
 const dbAcc=()=>dbTk&&dbTk.z>Date.now()?dbTk.t:dbToken({grant_type:'refresh_token',refresh_token:DB.rt});
@@ -3568,7 +3581,8 @@ const dbSay=e=>e.auth?'Dropbox did not accept that. Get a new code and try again
 async function dbStart(){const u=crypto.getRandomValues(new Uint8Array(48));dbV=b64u(u);dbC=b64u(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(dbV))))}
 const dbUrl=()=>'https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:dbKey(),response_type:'code',token_access_type:'offline',code_challenge:dbC,code_challenge_method:'S256',scope:DBS});
 const dbOk=n=>dbTo==='stems'||dbTo==='sounds'||dbTo==='lib'?AUD.test(n)||/\.zip$/i.test(n):AUD.test(n),dbMB=b=>b>1e6?`${(b/1048576).toFixed(b>1e7?0:1)} MB`:`${Math.max(1,Math.round(b/1024))} KB`;
-async function dbOpen(to){dbTo=to;for(const d of['odlg','ldlg'])if($(d).open)$(d).close();dbPick.clear();dbErr='';dbQ='';$('dbt').textContent=DBP[to][0];if(!DB.rt&&dbKey()&&!dbV)await dbStart();if(!$('dbdlg').open)$('dbdlg').showModal();dbDraw();if(DB.rt)dbGo(DB.path)}
+let dbPad=0;
+async function dbOpen(to){dbTo=to;dbPad=sel;for(const d of['odlg','ldlg'])if($(d).open)$(d).close();dbPick.clear();dbErr='';dbQ='';$('dbt').textContent=DBP[to][0];if(!DB.rt&&dbKey()&&!dbV)await dbStart();if(!$('dbdlg').open)$('dbdlg').showModal();dbDraw();if(DB.rt)dbGo(DB.path)}
 async function dbGo(path,q=''){const n=++dbN;dbBusy='Opening …';dbErr='';dbQ=q;dbDraw();try{let l=[],r;if(q){r=await dbApi('files/search_v2',{query:q,options:{max_results:200,file_status:'active',filename_only:true}});l=r.matches.map(m=>m.metadata.metadata)}else{r=await dbApi('files/list_folder',{path,limit:2000});l=r.entries;while(r.has_more){r=await dbApi('files/list_folder/continue',{cursor:r.cursor});l.push(...r.entries)}}
     if(n!==dbN)return;const cm=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'});dbL=[...l.filter(x=>x['.tag']==='folder').sort(cm),...l.filter(x=>x['.tag']==='file'&&dbOk(x.name)).sort(cm)];dbL.other=l.filter(x=>x['.tag']==='file').length-dbL.filter(x=>x['.tag']==='file').length;if(!q){DB.path=path;dbSave()}}
   catch(e){if(n!==dbN)return;if(e.message==='gone'&&path){DB.path='';return dbGo('')}if(e.auth){DB.rt='';dbSave();await dbStart()}dbErr=dbSay(e);dbL=[]}dbBusy='';dbDraw()}
@@ -3583,7 +3597,7 @@ const dbQuiet=()=>{if(dbA){dbA.a.pause();dbA=null}};
 async function dbLoad(){const l=[...dbPick.values()],out=[];dbQuiet();let n=0,bad=0;const q=l.map((x,i)=>[x,i]);$('dbdlg').close();say(`Getting ${l.length} file${l.length>1?'s':''} from Dropbox …`);
   await Promise.all([0,1,2].map(async()=>{while(q.length){const[x,i]=q.shift();try{const b=await dbApi('files/download',{path:x.id},1);out[i]=new File([b],x.name)}catch(e){bad++;dbErr=dbSay(e)}say(`Getting files from Dropbox … ${++n} of ${l.length}`)}}));
   const f=out.filter(Boolean);if(!f.length)return say(dbErr||'The files could not be fetched. Try again.',1);if(bad&&dbTo==='stems')return say(`${bad} of ${l.length} files could not be fetched, so nothing was loaded. Try again.`,1);
-  if(dbTo==='stems')await bring(f);else if(dbTo==='audio')await auAdd(f);else if(dbTo==='lib'){await addSounds(f,'x');sndOpen()}else await addSounds(f)}
+  if(dbTo==='stems')await bring(f);else if(dbTo==='audio')await auAdd(f);else if(dbTo==='lib'){const st=dbPad,g=await addSounds(f,'x');if(st<U0)sndOpen();else if(g?.length)await fillPads(g.map(x=>({name:x.name,lid:x.id,get:async()=>(await idb('readonly',s=>s.get('lib:'+x.id))).blob})),st,f);else await loadPads(f,st)}else await addSounds(f)}
 $('dbdlg').addEventListener('close',dbQuiet);
 $('dbb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.dp!==undefined)return dbGo(d.dp);

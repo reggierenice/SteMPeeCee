@@ -51,6 +51,7 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 - Lyt i Chop: `audGo`, `audStop`, `audR` (hvilket stykke: hele sangen, et pad eller 2, 4 eller 8 takter). Rettelser i Fine-tune går gennem `tune`, så lyden fortsætter, mens man retter. Trinene i ms ligger i `MS` og `ftS`.
 - Status under eksport: panelet `#xpb` nederst på skærmen. `exporting(f, navn)` åbner det, og `say(…)` skriver i det, så længe der eksporteres. Procent og "track 3 of 10" i teksten bliver til bjælken.
 - Split af én fil: `spAsk`, `spSplit`, `spFiles`. Kun på computer, for browseren på telefonen har ikke hukommelse nok. Filerne hentes første gang og gemmes i deres egen database (`stempeecee-split`), aldrig i projekternes. Hæv `SPLV`, når en af splitterens filer ændres. Grafikkortet bruges, hvis det regner rigtigt, ellers processoren. `sw.js` og `windows/main.js` sender to COOP/COEP-linjer, så splitteren må bruge flere kerner.
+- Egne samples på pads: `fillPads` lægger lyde på det valgte pad, så på tomme pads og til sidst i nye banks. Fyldte pads røres ikke. Filer og zip kommer gennem `loadPads`, Dropbox (`lib`) gemmer dem også i My sounds.
 - Dropbox: `dbOpen`, `dbApi`. Kun læseadgang, login med kode (PKCE). App key er ikke hemmelig og kan stå i `DBK`. App secret må aldrig bruges eller gemmes.
 
 ## Faldgruber

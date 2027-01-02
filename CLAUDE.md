@@ -65,6 +65,7 @@ Ejeren er ikke programmør. Svar på dansk, kort og i almindelige ord. Forklar, 
 ## Smag og stil
 
 - Al tekst i appen er på engelsk, og navnet skrives **SteMPeeCee**.
+- Standard i nye sange: chop i 1/2 bar, nye blokke på 4 bars. Første blok får første farve, og hver ny blok får farven efter den senest lavede bloks. Gemte projekter beholder deres egne valg.
 - Enkelt og rent, inspireret af Teenage Engineering: mørkegrå, terrakotta, sennepsgul og off-white.
 - Lyden er klassisk boom bap: DJ Premier, Dr. Dre, The Alchemist, No ID. Når trommerne spiller, ligger der en snare på 2 og 4.
 - Live-effekter skal være diskrete og passe til old school hip hop: variation, breaks, opbygning mod et slag og små finurligheder.
